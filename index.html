@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101a22">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Sound Studies — Listening Review</title>
+<style>:root{font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#101a22;color:#eef6f5;--mint:#a3efd2;--ink:#11232c;--soft:#aabdc7;--line:#354855;--panel:#172733;--hot:#ffbe87;--mono:ui-monospace,"SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;max-width:1180px;padding:0 clamp(16px,5vw,56px) env(safe-area-inset-bottom)}
+body,input,button{font-family:inherit}
+h1,h2,p{margin:0}
+button,a,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,a{color:inherit;cursor:pointer}
+a{display:inline-flex;align-items:center;text-decoration:none;min-height:44px}
+button,input{color:inherit;font:inherit}
+button{border:1px solid var(--line);background:var(--panel);min-height:46px;border-radius:10px;padding:8px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:550}
+button:active{transform:translateY(1px)}
+:focus-visible,.timeline:focus-within,.search:focus-within{outline:2px solid var(--hot);outline-offset:3px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,.brand,.line,.transport,.foot,footer,.heading,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:82px;border-bottom:1px solid var(--line)}
+.brand{color:var(--mint);font-size:1.16rem;font-weight:650;letter-spacing:-.03em}
+.brand svg{height:28px;width:32px;stroke-width:3}
+.over,.mono,.jump,footer,.back{font: .81rem var(--mono);color:var(--soft)}
+.over,footer{text-transform:uppercase;letter-spacing:.13em;font-size:.73rem}
+.jump,.back{display:none}
+main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(286px,1fr);gap:clamp(26px,4vw,60px);padding:34px 0}
+#listen{min-width:0}
+nav{justify-content:flex-start;gap:8px}
+nav button{font-size:.92rem;color:#c3d6e0;flex:1}
+nav [aria-pressed=true]{color:var(--mint);border-color:#5f9e92;background:#203e40}
+.heading{margin:29px 0 7px}
+#genre{color:var(--mint)}
+h1{font-size:clamp(3.2rem,6.1vw,5.25rem);line-height:1.07;letter-spacing:-.067em;font-weight:560;margin:0 0 20px;overflow-wrap:anywhere}
+h1.long{font-size:clamp(2.7rem,5.15vw,4.35rem)}
+h2{font-size:1.15rem;font-weight:580;letter-spacing:-.025em}
+.deck{background:#1b2e3b;border:1px solid var(--line);border-radius:16px;padding:19px 21px}
+#label{font-weight:600;letter-spacing:-.02em}
+#time{font-variant-numeric:tabular-nums;color:#c7dce4}
+.timeline{position:relative;height:clamp(72px,10vh,105px);margin:14px 0 17px}
+#wave,#seek{position:absolute;height:100%;width:100%;inset:0;margin:0}
+#seek{cursor:pointer;opacity:0;touch-action:pan-y}
+.transport{justify-content:flex-start;gap:9px}
+.transport button{height:50px;border-radius:26px}
+.play{background:var(--mint);border:0;color:var(--ink);font-weight:660;min-width:124px}
+.play svg{fill:currentColor;stroke:none;width:18px}
+.pauseIcon,.playing .playIcon{display:none}.playing .pauseIcon{display:block}
+#start{width:50px;padding:0}
+#start path{fill:currentColor}
+#loop{margin-left:auto;font: .84rem var(--mono);color:#d0dee6}
+#loop[aria-pressed=true]{border-color:#ac805c;color:var(--hot);background:#403630}
+#loop svg{width:18px}
+#loop:before{content:"Loop";order:1}#range{order:2}
+.compare{margin:25px 0 12px}
+#sync{font-size:.83rem;color:var(--soft)}
+#takes{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px}
+#takes button{font-size:1.02rem;min-height:62px;padding:7px;line-height:1.22}
+#takes span{font:.83rem var(--mono);color:var(--soft)}
+#takes button[aria-pressed=true]{color:var(--ink);border-color:var(--mint);background:var(--mint)}
+#takes [aria-pressed=true] span{color:#235e53}
+#about,#focus{font-size:.98rem;line-height:1.48}
+#about{margin:15px 0 0}
+#focus{margin:6px 0 0;color:var(--soft)}
+#focus:empty{display:none}
+.foot{margin-top:19px;border-top:1px solid var(--line);padding-top:8px;font-size:.9rem}
+.foot button,.foot a{color:var(--mint);background:transparent;padding:0;border:0}
+.foot a{color:var(--soft)}
+#live,#error,#empty{color:var(--hot);font-size:.88rem;margin-top:8px}
+#live:empty{margin:0}
+#share{width:100%;background:var(--panel);padding:10px;border:1px solid var(--line);border-radius:7px}
+aside{min-width:0;border-left:1px solid var(--line);padding-left:clamp(20px,3vw,38px)}
+aside .line{height:44px}
+.search{display:flex;align-items:center;gap:10px;background:var(--panel);color:var(--soft);border:1px solid var(--line);border-radius:10px;padding:0 13px;margin:9px 0 14px}
+.search input{width:100%;height:46px;min-width:0;border:none;background:none;outline:none;color:inherit;font-size:16px}
+.search input::placeholder{color:var(--soft)}
+#list{overflow:auto;max-height:clamp(460px,calc(100dvh - 306px),700px);scrollbar-width:thin;scrollbar-color:#466070 transparent}
+#list button{width:100%;border:0;min-height:66px;background:transparent;justify-content:flex-start;text-align:left;padding:12px 10px;gap:12px}
+#list b,#list small{display:block}
+#list b{font-weight:590;font-size:.98rem;letter-spacing:-.017em}
+#list small{color:var(--soft);font-size:.8rem;font-weight:400;margin-top:2px}
+#list .num{min-width:19px;color:#8ba3b0;font:.78rem var(--mono)}
+#list .many{margin-left:auto;font:.71rem var(--mono);white-space:nowrap;color:var(--soft)}
+#list svg{width:14px;fill:currentColor;stroke:none}
+#list button[aria-current=true]{color:var(--mint);background:#1c383b}
+#list button[aria-current=true] small{color:#afd3c9}
+footer{padding:20px 0 30px;border-top:1px solid var(--line)}
+@media(hover:hover){button:hover,#list button:hover{border-color:var(--mint);background:#28424f}button.play:hover{background:#c9ffe9}a:hover{color:var(--hot)}#takes button[aria-pressed=true]:hover{background:#b4fae0}}
+@media(max-width:930px){body{padding-inline:26px}#takes button{flex-direction:column;gap:4px}#takes[style*="2"] button{flex-direction:row;gap:9px}}
+@media(max-width:799px){
+ body{padding-inline:clamp(15px,4.6vw,32px);max-width:680px}header{height:66px}header .over{display:none}.brand{font-size:1.07rem;gap:9px}.brand svg{width:26px}.jump,.back{display:flex;color:var(--mint)}
+ main{display:block;padding:18px 0}#listen{scroll-margin-top:14px}
+ nav{gap:7px}nav button{padding:7px 8px;font-size:.92rem}
+ .heading{margin:22px 0 6px}h1{font-size:clamp(3.1rem,12.5vw,4rem);margin-bottom:16px}h1.long{font-size:clamp(2.65rem,10vw,3.8rem)}
+ .deck{padding:15px}.timeline{height:clamp(60px,8.5vh,84px);margin:12px 0 16px}
+ .play{min-width:105px}#loop{padding:8px 12px;font-size:.79rem;gap:7px}.transport{gap:7px}
+ #about,#focus{font-size:.93rem}.compare{margin:20px 0 10px}
+ .foot{margin-top:17px}
+ aside{padding:12px 0 0;margin-top:16px;border:0;border-top:1px solid var(--line)}
+ #list{max-height:none;overflow:visible}
+ #list button{padding:13px 10px}
+ .back{justify-content:center;margin-top:8px}
+ footer{font-size:.64rem;letter-spacing:.08em}
+}
+@media(max-width:420px){#loop:before{display:inline}#loop svg{display:none}#loop{padding-inline:10px;font-size:.74rem;gap:6px}.transport button{height:46px}#start{width:46px}.compare h2{font-size:1.04rem}#sync{font-size:.76rem}#takes{gap:6px}#takes button{font-size:.94rem}#time{font-size:.78rem}}
+@media(max-width:359px){.deck{padding:12px}.transport{gap:6px}.play{min-width:87px;padding-inline:9px}#loop{padding-inline:8px;gap:5px;font-size:.72rem}#loop svg{width:16px}#start{width:41px}nav button{font-size:.8rem;padding-inline:4px}.heading .over,.heading .mono{font-size:.67rem}#takes button{font-size:.89rem}#sync{font-size:.73rem}.jump{font-size:.74rem}}
+
+
+@media(max-width:359px){#loop:before{display:none}#loop svg{display:block}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M2 12v4M9 6v16M16 2v24M23 8v12M30 11v6"/></svg>Sound Studies</div><span class="over">Listening Review</span><a class="jump" href="#library">Browse 22 ↓</a></header>
+<main>
+<section id="listen" aria-label="Player">
+  <nav id="features" aria-label="Featured studies"></nav>
+  <div class="heading"><span id="genre" class="over"></span><span id="index" class="mono"></span></div>
+  <h1 id="title">Spillway</h1>
+  <div class="deck">
+    <div class="line"><strong id="label">D · Flow</strong><time class="mono" id="time">0:00 / 0:38</time></div>
+    <div class="timeline"><canvas id="wave" aria-hidden="true"></canvas>
+      <input id="seek" aria-label="Seek through recording" type="range" min="0" max="37.56" step="0.05" value="0">
+    </div>
+    <div class="transport">
+      <button id="play" class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="playIcon" d="M5 2L22 12 5 22Z"/><path class="pauseIcon" d="M4 3H10V21H4ZM14 3H20V21H14Z"/></svg><span>Play</span></button>
+      <button id="start" aria-label="Restart from the beginning" title="Restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6v12M19 6 8 12l11 6Z"/></svg></button>
+      <button id="loop" aria-pressed="false" title="Loop the highlight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 2l3 3-3 3M19 5H8Q3 5 3 10v2m5 10-3-3 3-3m-3 3h11q5 0 5-5v-2"/></svg><span id="range"></span></button>
+    </div>
+    <p id="error" role="status" hidden></p>
+  </div>
+  <div class="line compare"><h2 id="versions">Compare takes</h2><span id="sync">Keeps your place</span></div>
+  <div id="takes" role="group" aria-labelledby="versions"></div>
+  <p id="about"></p>
+  <p id="focus"></p>
+  <div class="foot">
+    <button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4M7.5 10.5l-3.1 3.1a4.25 4.25 0 0 0 6 6l3.1-3.1M16.5 13.5l3.1-3.1a4.25 4.25 0 0 0-6-6l-3.1 3.1"/></svg><span>Copy moment</span></button>
+    <a id="raw" href="audio/spillway-d.mp3">Open MP3 ↗︎</a>
+  </div>
+  <input id="share" type="text" aria-label="Link to this moment" readonly hidden>
+  <div id="live" role="status" aria-live="polite"></div>
+  <audio id="audio" preload="none" playsinline></audio>
+  <noscript><p>Play <a href="audio/spillway-d.mp3">Spillway D</a> or <a href="audio/light-leak-c.mp3">Light Leak C</a>. Enable JavaScript for the full player.</p></noscript>
+</section>
+<aside id="library" aria-label="Study library">
+  <div class="line"><h2>All studies</h2><span id="count" class="mono">22 · 38 takes</span></div>
+  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><input id="find" type="search" autocomplete="off" placeholder="Search title or style" aria-label="Search title or style"></label>
+  <div id="list"></div>
+  <a class="back" href="#listen">Back to player ↑</a>
+</aside>
+</main>
+<footer><span>Sound Studies</span><span>Original instrumentals</span></footer>
+<script id="collection" type="application/json">[{"title":"Spillway","genre":"Electronic breaks","window":[8.5,18.25],"focus":"Listen for the gap in the beat and the quick climb into a high note.","takes":[{"id":"spillway-a","label":"A","name":"Wire","note":"A brassy synth plays the line over a firm backbeat.","duration":37.563792,"shape":"rrkikgfeojeerlkhhhkffieiwnmkpkhhnkjurrjmkjoliihnprlmmiihpikorljlcmheb97ccbhdcffdaadrpplmjmkhokgxuonlppmojisojlputknonszosomjhpklrtqmlmojliitrmtqormqjmrsoomklhokmtnmpkffidcc6dkdb88722dsunmmlfkmfdonijkpmikektvljqmmjnmjlpjjhkmkhjieqmjikhf9edcbcbgdb9798c62trjjhha77432211100000000000000000000"},{"id":"spillway-b","label":"B","name":"Pluck","note":"A shorter pluck takes the lead. The snare and upper kit soften.","duration":37.563792,"shape":"ppgfhgfdrkfdsonjkghhekghpmjimpijmmiorlkljkmkjhfqoplkjmiflljqvmijeiigba8eebligkhhgceoummljlljlmhwsnoinokpnjrpklnvqjnmmrzsrnjggrjjsqllkjlknhitqpwoknnnjopskiikjjmnlqqmjledifcb7dmggbc943cqtmmkmdkmgeorkjmokfjdjtrmlpmkklklnrqnnjlljimfpojijjhaffedddhhgcaaac94rsqojhb96553221110000000000000000000"},{"id":"spillway-c","label":"C","name":"Wake","note":"The pluck leaves a long, steady trail made from its own notes.","duration":37.563792,"shape":"nmhnjmlgslidqnmjmonokkikqmmhknlklmjpqoklkkommkhnrqnlkkhjlkkptpmmihgedfhlkiipijffeikuxrnumonkmjjvwrqpqoorpmrpsrqspnoosszvuonjmskgqpmomjlmmihrqnqqnponkkorpporrlmmlmqmlkkhjedc7bfeeabcfdhqsnlkppmpjimrokkrmljjmurolnnlkoolrpqppjjlkhmgnljhhifgefeeejkllienjoggsrpppmnkfddc754221000000000000000000"},{"id":"spillway-d","label":"D","name":"Flow","note":"The trail opens in the gaps and recedes under the fast notes.","duration":37.563792,"shape":"qphkhkhftmhdtomjlnlmjkgirolinqjjnmjqqnjlljplkjgqqrnlknhhlmksvoklhhhecehiiifmgfdddhjuuonolnljmngxtppnpomrplsrmmnwskopntzvuonjlqjgrpmnljkmmhiurpxqlpoojpptonnqpjnomprnkmifigdc7bged9acecfruomkoklpiinrmkmrmjjilsskmpollmlmqsrppkmlkilgonkijjhbegedehjkkiekildassroolmjfddc744221000000000000000000"}]},{"title":"Light Leak","genre":"Granular electronica","window":[14.15,23.9],"focus":"Two backing parts step away. Follow the run up to the held note.","takes":[{"id":"light-leak-a","label":"A","name":"Close","note":"A close electronic tap with a stronger backbeat.","duration":52.211875,"shape":"seijfjkngfkmlmfnfgherhnnimqvmlioiokrieijukjjlogofgrihggpjgfgsijknodkmpklihjtlc99rhefhmdjbdfdca3ffc8qnikknkjglnrolktnkixopjntohgfhlgqojijazlljxmhgfnokltppifunlonrtjqimikjxmiinjlpnlkhhaa69ckff7bqlhiooqkkmoihkskdhprhllnklkhtlkfjnmehfsiknimnjjomjffroegefecb74bdhgqojjeba8432111000000000000000"},{"id":"light-leak-b","label":"B","name":"Wide","note":"The synth sustains a little longer over a lighter kit.","duration":52.211875,"shape":"qikjggjkfiklmohnffiirlmkkkormnllllnljjmjtrmlkmgojfskmjkoliegumpoqnhljpmkokkqkc8aqfead6agccee884fdb8rnooooklkjolqqqnonlsvupozoqjkjmlnpmmhhsqvrvmlljplmopojghotrtruqjnjmooowmopqmnqrlmghfe8bdhgc7bomojklmnlnnmjmqleiqsmqllkomhqpmikiliihsjsmllmkjponmjolegafdb874aegcqlikhhfb642211000000000000000"},{"id":"light-leak-c","label":"C","name":"Metal","note":"A kalimba strike gives each note a short metallic edge.","duration":52.211875,"shape":"sfomkhmmfhkqqqlpnpllrnurmmwuylqooqomlimnutmnlskviiommjlnkightoqtnrioirmmmmmwngbergddfa9h9beeba5eiecrorqrruomspvvpounkoxosntzsmhjqlqqsjkieztvqsonkjoloqosmoltprtvsukskunprxpmmnmlyuowggfb69bifb6brpoolopokmqopowijlktppokmmmmsomkklqhklrltnkonkiurqlnooigdefdb84eddestppkjhd743211100000000000000"},{"id":"light-leak-soft","label":"C−","name":"Soft","note":"The same strike with a much quieter bend behind the fast notes.","duration":52.211875,"shape":"sfomkhmmfhkqqqlpnpllrnurmmwuylqooqomlimnutmnlskviiommjmnkightortnrjoismmmnmwngbergddfaah9beeba5eiecrorqrruomspvvnptmloxosntzsnhjqlqqsjkieztvqsonkjoloqosmoltprtvtukskunqrxpmmnmlyuowggfb6abifb6brpoolopokmqopowijlltppokllmmsomkklqhklrltnkonkiurqlnooigdffdb84eddfstppkjhd743211100000000000000"}]},{"title":"Tarn","genre":"Plucked electronica","window":[14.75,24.5],"focus":"The line climbs, catches a high note, then leaves room for the decay.","takes":[{"id":"tarn","label":"01","name":"Original","note":"One modeled instrument plays the lead, the chords and the low reply.","duration":50.343229,"shape":"lhhjgjfedgepmkkjggb985qrjfldhimfdjnkijeggifeayklihjhmggfopkkigeagefvrohkeegpkdnnkjediegcjcvmideeig8fboojhhijdpggtrkjjigilgalnjhlfdciec9kgfcbab96famjfcda85adaolhecacc95ghgehhhagebehzojhjgkijgctqlmmijhjiftskgjddgmjeptqjokijhehcynoihkgjifemsnifgechebopifghhhdc9opkfdb864332211110000000000000"}]},{"title":"Lee Shore","genre":"Electronic shoegaze","window":[6.81,16.56],"focus":"","takes":[{"id":"lee-shore-v01","label":"01","name":"Original","note":"Two low strikes set the pulse under a wash of electronic chords.","duration":30.0,"shape":"eecdkkjggehjjfedehbb9jmjmhigfefehgjmornkjhgigilljigedkmoljefhbcammjmkgkijmijgsspnlgigyvrtropnmqmpniprjphmlpuqmqpmlgmijhflgqpkiieooqzutumqnmpnimkjkkojqoqjnijhlrpkjgigrvrstsvtrwstrmpoqqkpmfmjlmiqoiokhmglqmpkggcmrhihqupnojmkjjiomhkhhhdeddccdccidbca989aagjhhffeecca998878543221110000000000000"},{"id":"lee-shore-v02","label":"02","name":"Revision","note":"Different harps take the melody and chords over the same low strikes.","duration":30.0,"shape":"gfgglihgfddda986a7543ikjlliffbbabagedkjffabiglmkkgefdgfcb9787675pnkjjjjffecaamhc898a7rysqxmpkikfiifigdihfdousopkjkefege9gfskica8prnsqmnijkooied999ggfrqorpjlhkkhhd897wwswzruskojhggfdmkfedcbaeecpoknkhifjihgcbb9jhebaroknmiigggdmmkjiedccbaa9776ebb9764476fjhgfccba98765443222111000000000000000"}]},{"title":"Return Path","genre":"Cinematic electronica","window":[36.61,46.36],"focus":"","takes":[{"id":"return-path-v01","label":"01","name":"Original","note":"A six-step pattern grows from a close pluck into a roomful of sound.","duration":71.336625,"shape":"kglkmgfhkfdblfbhligllhafpjlejldgcupqkjchivjmprkmiqqklqgbislmpnflwqommdhgolnqllkrltrmjmtrlinditmsoqlotsspqeluknnkeksloqtlloonihddakjjgiegqnkhgfbflnjklqhkrzrutxnmrmknrlmovqouuonusrtijtqqruusystpuijrqnsqpmvqpqelqjjlqgkplifnijmjhmofflokmjoefmlflhnbfcmdhikfcfnifgbica7kiklhfcc97322110000000000"},{"id":"return-path-v02","label":"02","name":"Revision","note":"A wooden attack leaves a fine metal ring as the chords change direction.","duration":71.336625,"shape":"hhcdda6aggfdjeadjnkhhebeemkfdfbcammhhkhdfmjinomegknkimigeomkmleeskllmlhholjjjffplnptikokmnligqqommklpnptoiiqlprslkqtllphhhokheb97glnhgcbhpljgcbbanojgjdhjoqmllifpsqoolkgqqrmljhpqpmkiksqnzqknoqnonkrpoqljhqroolhiokikeekllklhfdolijhdfjjjhifddkjifhfcclkifge9cjhhefhgb5gkokmeca64221110000000000"}]},{"title":"Latchless","genre":"UK garage","window":[28.63,38.38],"focus":"","takes":[{"id":"latchless-v01","label":"01","name":"Original","note":"A two-step kick leaves holes in a suspended chord.","duration":53.70475,"shape":"hikjggij7llpfeohdhikrjijhlsmkovqihklnimlpmpdnqjddjhemje8kkmpqpfkypjkqkjukjqlfmqolmqknhlnlfh9kqlgimqpmkzsiemriitjhjmmrhhmfcwjenojgmmmiiomecmfd864oke9he964qpib9adcgdrmgihjkkfeirpkkkqohnjhhgdjihbnrklhgrsmjntohhlptjjhjbebbshccoiiulhhnlqpkjkmoihmorghkkmqjmqmpejsrinnjhsjiinnuifa953311000000000"},{"id":"latchless-v02","label":"02","name":"Revision","note":"A muted wire and a short thumb stroke fill out the two-step pulse.","duration":53.70475,"shape":"mgfdcbbc5bnidfgf9dflnljhefolhnqljhjltholmilaothbdkhdntg8fkmjikfftujppjijfkqjfnmjiomjjioolghadrickjikifkwkdrngirmglojoihigbzmcnnggkjlnhore9eda443sof9b9832krha7578a9prfeeeghdefkidihjthksjhhcilmdlmjlhckpkhlmkfefvugljibeacrgcdohhnphikjllfgekrkdmpmhffhpofomqldfvlhlqhgjjimojuoc8643211000000000"}]},{"title":"Sea Change","genre":"Electronic bossa","window":[13.69,23.44],"focus":"","takes":[{"id":"sea-change-v01","label":"01","name":"Original","note":"A stick click and low rolling note move around the offbeat chords.","duration":26.5,"shape":"znhe7ljga8wjimhe8qhea5pehd9okkha98jcalglsofblorid8ipjbxwniefeia9nklfjeaqogcajfmhbynfffgdujgfflbk98omeb6ielgeyzpijagb85mviepljgihdckkqmcmpmkl8hqsgasmkohclnge9ffkhfbxplibgba52rkdpmfclopdcijmf9ytkgda666432c98745egnlbbadbusifbjfhkhgefdride5jge43vokxsideklhd99854yogeb7653221100000000000000000"},{"id":"sea-change-v02","label":"02","name":"Revision","note":"Alternating shaker hits leave more space for the ringing lead.","duration":26.5,"shape":"zmhdciefa7tqkjhb7lif85lfld8lmkfh8amf9iijnlhbojmkd68mictsigdcffb9oleeje9llgb8kgkkcqnkedaanqhhfhfib9snga5bblhdtynghbeba4gridmkgelhdadhkndcmmie9bong9njkkiafpjf78bhhc8vpmheedb43qmejlc9kkic9ifie7voiec86433119876347dge98888pnkcbcdcbdddbeypid9kge62qmitxle9hjfb9aa64vojeb7652211000000000000000000"}]},{"title":"Foothold","genre":"Acoustic electronica","window":[6.83,16.58],"focus":"","takes":[{"id":"foothold-v01","label":"01","name":"Original","note":"A wooden tap and a glassy tone climb together.","duration":30.0,"shape":"rpnkomkjgtmgilmmiigebifcttprrrkgipifnpnpoqgefkggpuwtssjjkqnojtoimmtoljffqstmpnkikmhihqoljdjigqdcsmsqnosmlumiopojnkjeckkkzrvpjlkhflormnmtogihgifanllyromlljrjhghkjhfecpjgprrqrpjjhmlkhumjhgfc9egeuqtwyytqrtpmjsnoggfdclghtrnnrjjigvlffjmojkhdbikhssvrxtqrlmiigtphfeb99877432221111000000000000000"},{"id":"foothold-v02","label":"02","name":"Revision","note":"The same climb fits two extra bars into half a minute.","duration":29.999979,"shape":"pqmlmkiomlionokhdgjfsvromfglnklllikkchjhlsoinpkemiekonkktommvrnmnooloiiimmekkhkkkoqstokkmnlhjskjkgikluzrnplkrngsofenkeklgqqoionhhlqpoqqokjdjekqqommkfhllgejkjecmjjoprsvjhsomsmmrrnmrljounnpkinjjhppokdekhdkwtoyskpqhbkkicaaikgtqqqokihrqkqnijiiiqluvnqtqrnplkkplieecc984233222211000000000000000"}]},{"title":"Canted","genre":"Electronic soul","window":[25.11,34.86],"focus":"","takes":[{"id":"canted-v01","label":"01","name":"Original","note":"Soft upper notes hang just behind the kick at 88 BPM.","duration":57.675417,"shape":"ohhjljhb6md5sqlmll9hc6lgc5gujkkg6mdhtjd8suiirlk62mkj9rutlmommfimid4ppnld9bpghpoggsohcd9a9ghgg8mokijjhdiokd6kptkjc65mzvgc44gelkilm52bokhlrdac7wofgeg5airljmcfc8srmmguiderihiihgeb9pkpnpkhfgecacrokijhgeitgc4ssjkmmlfbplig5ksjjlkjgcgkjalurrjncia7rmd6iplknbbjafrjgcosqopopjibbb632111000000000000"},{"id":"canted-v02","label":"02","name":"Revision","note":"The same performance moves at 102 BPM.","duration":50.188708,"shape":"ieegkkie5hc5mqjkki7hbdkh74lpiij9gmbmpifasojijlh57jlf9mzlgjlolgije5jqnpmcaoeefoihipjgea69ghhe8oqihgijgemhealnpomd86oyoeb44eaojgli52dikhmreab6ymcfdda9poihmeecdrkmmerebliigflgea9ppimlplhfeee8jwhiihggdkgb4orkjjkmieekhg5dvleiijidekg9itlsimbiacnjc5knikhbei9hwidetkqomrligcb853321110000000000000"}]},{"title":"Low Sun","genre":"Granular ambient","window":[22.42,32.17],"focus":"","takes":[{"id":"low-sun-v01","label":"01","name":"Original","note":"The harmony shifts under a soft, lingering strike.","duration":54.200083,"shape":"lpnpmmojqpnkjheinnhfgddennqtokmlkhegchghifspuqmmnllmnnjikfdcecajinkkigeefkjjhgrsmonovxusrnmlnhgfllnqvwuqqoqnomihihhhillnqnrqolpnonjjimljlqopnlljkjkipomqstuzsqysrqqnooqtnnjiijgifoquspytrtnmhfgelpqmomjmpqqkmijifdcdeddgisuutqpslqmomiihikllnspnmmokkhjlhkgfnqvpmolijkcdda6433221111100000000000"},{"id":"low-sun-v02","label":"02","name":"Revision","note":"A pluck sets off a glassy resonance. Its decay becomes the chord.","duration":54.200083,"shape":"oomifecelollghpsttmoogffsrprrokljlgdlmhhfdwllljgjklrpollmfebaabklgjfhjfffkhggfokmjjmwqlojfggdddcufjmtqrqlkmomkfedligepnlnssskjvttqppmmoqntvuqypnlkllpjksmppzjmvxhpnllipmohifiikgevnmppnrnjkgiiifruvnormjtruskjkhghhffckklvywtnmihkplljifpqtootrrllijkjmkliilpnjklkjfeec9773322221111000000000000"}]},{"title":"Blue Mile","genre":"Liquid jungle","window":[5.89,15.64],"focus":"","takes":[{"id":"blue-mile-v01","label":"01","name":"Original","note":"A fast rolling break runs against slow harmony.","duration":30.0,"shape":"qqopghekglhgnkprifgddbaebkemnpnhfdghhigkrfeppqmgdbefhmkfepzvqkhggeihhidchd9ccbekllmxzvqpieghikhdcddjihgfkhmhkjbiqrlqpijhheddkfec9ptqmigffgjkifcepngffehclllgntninllhmjijhienqtnhgfffgfhjloqtqlqnihjhrqmhfkgb9c99gwunrpeetkfffc9a9eieb8iflmmnonhgggeefigedbnjiebaadeppnphffghed986432221111100000"},{"id":"blue-mile-v02","label":"02","name":"Revision","note":"Alternating strikes and a stretched pluck change the texture of the break.","duration":30.0,"shape":"olsqmmkmmrnjlopqnijffeckgjipqsmmmkponnklmffmprqqokmhokkifssnpplnkhlmkjhkngdffijmqotrssnspnplkkliihilpomkvqnlkjggkmqwqxzoolkijiigfornpnknjipiihihprrmifgjrwmgjlplqtomrpnnklhmovvvwspnijnimlmxoqnppkllspmmilkhegbddvyswunkrmnmjgfhhmjiidkiqmmkpolkjkhiikhhfdklklniigilmnonomkkhhba7654322211100000"}]},{"title":"Deep End","genre":"River dub","window":[6.32,16.07],"focus":"","takes":[{"id":"deep-end-v01","label":"01","name":"Original","note":"A wandering bass note leaves room for a single rim hit to echo.","duration":30.0,"shape":"usnpofeeedlpopnma8qiba9geogonmhfnkc9edcrsplqhddacceba8oihqunkqjddhfdxzqkrfbpmjhhelnrnkponjtihc799vvieegjcb96qldbamdkffkpf8orihnmlutogpklfhfdqjbammjtudeijgsvrrroe9pkjeadbkgjpvtnsnhcjeduyplujemshkjiljqjhrxnmrkmnfc9tqkhmh9c8dcbaaprnlppmjqiea8a9uogmqcbkfnkpmihic9vumlgije877a95646543212110000"},{"id":"deep-end-v02","label":"02","name":"Revision","note":"A new tune changes the weight of the last chord.","duration":30.0,"shape":"kliqoifbgnrlnnc8oddeeiukejgfbll8b9agbgthkhtibdgjfb6ifgishfdikwmhri8oj675ggj9hqkerleb36khcifegqhadfijpqgecjpmaalkfedhf96486534532ehjphegckitgpoa7tc5a5gnjcnmkgpmkedhqplzjchocdehenlciijpumjfhhxkdrkmvmlheife7lqkgqiea5aeb5hfcdsf76eekgfrropukb9ccmhfpkgsqhf9gdpd7zplgeca9867653544323221111100000"}]},{"title":"Hard Reset","genre":"Warehouse acid","window":[25.02,34.77],"focus":"","takes":[{"id":"hard-reset-v01","label":"01","name":"Original","note":"The lead jumps an octave against a heavy straight kick.","duration":54.748937,"shape":"fjhfebfafefcfdehjqjmiigikmdpggnjiospllkkrhtmijgkrrtokkkjjtpsnhqllfjsqikfojkluorjstpnrpkknlhpowquvjvtptpqpjlgpjtokkkomlrpoqhqirhvoprqjoooinomegilkkhhekkkppmggedlkoooipqpovliqkkutqunumutsouliqklrqrvrqmoopmspkrwoztwxpooykpnwpjpipknywqokvsiksjikhivytoimnpipkskjlgihhnpssprolaslhc9532211000000"},{"id":"hard-reset-v02","label":"02","name":"Revision","note":"The opening locks the two patterns together before the shorter second half.","duration":35.020125,"shape":"tjjhpkiikotpftqmpskntrmprhtqkhpmjjkeqpppupmhpdhnlnsllrqnjnltsiqzkhrlsnnjhknhuljttmgnmjijeslpuvmghkiuolilnfrgeglmijjkvjdsghghjhllfnmgrllgiiehjesohtrjhglfpihhpokuoihnmkjkoskfvrmiolmqokonmrqngpniklfsusrpqinnowrqjnjmsjhhpkiikssoetrmpsktssmpqissogpmkjkepnquutkmogqlhsqnivmgfc975323211100000000"}]},{"title":"Dogtooth","genre":"Industrial breaks","window":[15.11,24.86],"focus":"","takes":[{"id":"dogtooth-v01","label":"01","name":"Original","note":"An octave leap in the distorted lead lands on a low mechanical tick.","duration":50.951937,"shape":"tkcghebeftnhjglqpljznlkgemnfqujimgaffhvmfnnemgioodlgfsjnnsnkhjhpmeutlmjdakqhrnjggcfbghynjjgjbmhuqifhbjhfnvkloiilgvvkknlmmpxtnkolinpjjponhmkkvvwxjkomixnkhghmmlifcad7bahfcb9d7gjpmgeedfgdgdcakif7nypkmojkqlkionkmmkkxqeolhhhmrljnjnrngsnllfgkmkjynfjghmhgvogjllpnicriefeeffemphg63210000000000000"}]},{"title":"Four Sails","genre":"Electro funk","window":[1.96,11.71],"focus":"","takes":[{"id":"four-sails-v01","label":"01","name":"Original","note":"A rubbery bass moves ahead of four small chord stabs.","duration":27.0,"shape":"laimbd51ifc39lheh5gdephgheje4rlkjcflingfcenldhgglesqpnganhfdcbcdoehllg99ia749hlin6mn8qkdgfgd3ghhj6oonldab8vnokkgf8lkgadgoikdgjc8qkgjgga4iahfaljim9ijauqmiejf9qnfqdhgikd8e7shgjfde8lkiha4mimh6kjclajmih73ptnggmkehemieriijfhc2miegbmjljfghavyqhe5egkfankfilmhckiezmfea964332211000000000000000000"}]},{"title":"Heelprint","genre":"Baile percussion","window":[22.6,32.35],"focus":"","takes":[{"id":"heelprint-v01","label":"01","name":"Original","note":"A foot stamp opens a gap. Three different drum tones answer.","duration":46.854625,"shape":"qac6lfgmijdoleghqlihibohkdjd21nakqljntnerqkotpjdjiqamhihfoifjnfljgbqangofgqniergpaskhopamrjegqllojemgomgkgndildqmidkimfmejkjhjbmepqhrltefbrmmhjiishigtlbomkjhkhif7rcmdjpkced9j6becplfbcaoecaetvhqbxddvrohgadbafgbe8bga96kdd9b99qlkhnjmpleosmfdyudbjjnhfoghdzhhqjmvhl7uletknhshg6hto6000000000000"}]},{"title":"Hairpin","genre":"Motorik post-punk","window":[3.31,13.06],"focus":"","takes":[{"id":"hairpin-v01","label":"01","name":"Original","note":"An eighth-note line runs under the echo of a clipped chord.","duration":33.999979,"shape":"ogdhejilfb8kfcqvfeebjipdafiderpjdhdhijbbhhgcikjijgeilieoighxnkmnfciigbmihmokioledjhgglfdvsmlljkjnh9fdcbiddedb9kfabdc9ksfahcigoebcchhlja9jifkobagheamhedfegnofcffc7ifhfefdjejghcfrzmgnifdjiehhhfpmgdkgbelfbjhcaabab866opgggclknfemiciklqgmkfusnmqslhungoljhhltksnkhlifkidbfa3jvlfd966331110000000"}]},{"title":"Loose Thread","genre":"Breakcore","window":[14.97,24.72],"focus":"","takes":[{"id":"loose-thread-v01","label":"01","name":"Original","note":"A clipped snare slips between two kits. The breaks carry the tune.","duration":51.670354,"shape":"wklejgimmhjgjhhqfjjiekpojjgmpiqtifinlemlgmimlgpijcpokkojnlgemrsbjiiffmmejokllqhjkdiokljhgmlnzpffedkjkkfkggijjjgfqejjef4fjntkgdheflidkknnsqkjjkdgofiihlnsplaoijknlklgqqgokdqsqjkm6mouqkfpigdnjkkmjljiiklmqjmkgfmtmhjh7demf6nhjhidfijfkgdagfemxmjfjjlkohgetlksmimjhoumkkhhggrjib863211100000000000"}]},{"title":"Carbon Copy","genre":"Cut-up disco","window":[2.08,11.83],"focus":"","takes":[{"id":"carbon-copy-v01","label":"01","name":"Original","note":"Short chords are cut into a flickering disco rhythm.","duration":32.0,"shape":"xqkegf6mm9dfkmidbmetsjddldmlfjcfhhedjimskjhmgijidbhmhkic57e5ejhggcegecdekkd43aityofhielmlhchdhierqiadhejnjicfdedhkhlskefjhdmkfdedceijj9mokcigdijikahhhgcfgsrkaik9pokcdedddikiqvngafdjohnifhjiffgenmfill9nipjflgfcb97wqkcdb7b99db3ikd443qqjb776aifc4biinjfffjalm956fgztqgcd9765333311110000000000"}]},{"title":"Splice","genre":"Footwork","window":[26.89,36.64],"focus":"","takes":[{"id":"splice-v01","label":"01","name":"Original","note":"A pitched kick groups notes in threes beneath chopped chords.","duration":53.565021,"shape":"wnmk93odxomvtkhvlqmnpljxttimujjvtpmmqonrvsitsmqttomrmdpqtpipsjiswqenpkdtsqqrspspwrfrsqqovrjqtllswrghrmfjwvjjzwmjvujhopkertkajoblwmfacfe9ch9cfcfbehfbcfe9cjcdlorsrwqopronywrgpxolotolsqekpwrostmmrwmlotmjnuqjsxpmwupnpwpjtwtnmyspquvposlokqoqqnpqsqusmstgoqupjpxmrxvoouohqnxpornkqywpg74320000000"}]},{"title":"Kiln","genre":"Ceramic percussion","window":[29.86,39.61],"focus":"","takes":[{"id":"kiln-v01","label":"01","name":"Original","note":"Hollow taps and soft air pops count seven steps at a time.","duration":55.937229,"shape":"lca63hbh9832nh7hhpj94h99qoc84mnidpfgrtc7gaohbjgf7nif7mmghihdcmlafnojbeguiomci4opjhomhojdcosmbhhoeklkirb3milellcdskflhujjqhiip4nmolgnfdscfnjqfnjihm7mqplgthdsdgqmnetpghn6oopnqrihqdlokkguolgrmhigipnkleskalkezmjdtqcmiitqjdvqfddcnnfimmgjkhdoldhnokhiojmjdhmpglhheekcchnogfiperjfba64211000000000"}]},{"title":"Handshake","genre":"Chip grime","window":[30.37,40.12],"focus":"","takes":[{"id":"handshake-v01","label":"01","name":"Original","note":"A low square wave breaks into a tiny, fast-moving chord.","duration":54.74575,"shape":"ljbffkhhejdjnfoog7znmfkphhqob9fglhmgrndkhkjjeqhinhpoijtgnkgrldjqfhlfqijjvolmgiggksggghqkenqfpjgqmikrjhifljiiumfkgkjgeqgemhooijzqkfmg8jpnqfjplbkirmfaa7633ojeiiqljdpighsrjeiuphipllnnvlijkbkjhrkflgdnhipgmlhroiirhligjlihqqdihdkhfoihnhfpngtinnhrsgjqmijfkmlitvcfjhhdcsphjgfgfkrsdda3111000000000"}]}]</script>
+<script>(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const db=JSON.parse($('collection').textContent), a=$('audio'), seek=$('seek');
+const order=db.map(x=>x.title==='Light Leak'?2:x.takes.length-1);
+const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const pressed=(b,y)=>b.setAttribute('aria-pressed',String(y));
+const node=(tag,s,cls='')=>{let b=document.createElement(tag);b.textContent=s;b.className=cls;return b};
+const wide=()=>matchMedia('(min-width:800px)').matches;
+let index=0, track, take, position=0, pending=null, dragging=false, repeat=false;
+let request=0, frame=0, shareTimer=0, lastTime=0;
+function current(){
+  if(dragging)return Number(seek.value);
+  if(pending!==null)return pending;
+  if(!a.hasAttribute('src'))return position;
+  return Math.min(take.duration,a.currentTime||0);
+}
+function at(t){
+  t=Math.max(0,Math.min(take.duration,t));
+  position=t;
+  if(a.readyState>0 && a.hasAttribute('src')){
+    try{a.currentTime=t;pending=null}catch{pending=t}
+  }else if(a.hasAttribute('src'))pending=t;
+  paint(t);
+}
+function wave(t){
+  const c=$('wave'), scale=Math.min(2,window.devicePixelRatio||1);
+  const w=Math.round(c.clientWidth*scale),h=Math.round(c.clientHeight*scale);
+  if(!w||!h)return;
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  const p=c.getContext('2d'), n=Math.min(288,Math.max(1,Math.floor(w/(scale*3.7))));
+  const x=w*t/take.duration;
+  p.clearRect(0,0,w,h);
+  const [lo,hi]=track.window;
+  p.fillStyle=repeat?'#514238':'#27414d';
+  p.fillRect(w*lo/take.duration,0,w*(hi-lo)/take.duration,h);
+  for(let i=0;i<n;i++){
+    const l=Math.floor(i*288/n),r=Math.floor((i+1)*288/n);
+    let v=0;
+    for(let j=l;j<r;j++)v=Math.max(v,parseInt(take.shape[j],36));
+    const height=Math.max(2*scale,h*.94*v/35);
+    const left=i*w/n;
+    p.fillStyle=left<=x?'#a3efd2':'#91afbc';
+    p.fillRect(left,(h-height)/2,w/n-1.36*scale,height);
+  }
+  p.fillStyle='#ffbe87';p.fillRect(Math.min(w-2*scale,x),0,2*scale,h);
+}
+function paint(t=current()){
+  const text=time(t)+' / '+time(Math.round(take.duration));
+  if(!dragging)seek.value=t;
+  if($('time').textContent!==text){$('time').textContent=text;seek.setAttribute('aria-valuetext',text)}
+  wave(t);
+}
+function active(){
+  const playing=!a.paused&&!a.ended;
+  $('play').classList.toggle('playing',playing);
+  $('play').querySelector('span').textContent=playing?'Pause':'Play';
+  const bt=$('list').querySelector('[aria-current=true]');
+  if(bt)bt.lastElementChild.innerHTML=playing?pause:play;
+  cancelAnimationFrame(frame);
+  if(playing)frame=requestAnimationFrame(tick);
+  paint();
+}
+function tick(t){
+  if(a.paused||a.ended)return;
+  if(t-lastTime>40){lastTime=t;refresh()}
+  frame=requestAnimationFrame(tick);
+}
+function refresh(){
+  if(!dragging && repeat && pending===null && !a.paused && a.currentTime>=track.window[1])at(track.window[0]);
+  else paint();
+}
+function failure(){
+  $('error').hidden=false;
+  $('error').textContent='Playback stopped. Tap Play to retry or use Open MP3 below.';
+  active();
+}
+function start(t=current()){
+  const file='audio/'+take.id+'.mp3';
+  const n=++request;
+  $('error').hidden=true;
+  if(t>=take.duration-.03)t=0;
+  if(repeat&&(t<track.window[0]||t>=track.window[1]))t=track.window[0];
+  position=t;
+  if(a.getAttribute('src')!==file||a.error){
+    pending=t; a.src=file; a.load();
+  }else if(Math.abs(t-a.currentTime)>.025 || pending!==null)at(t);
+  const result=a.play();
+  if(result)result.catch(err=>{if(n===request && err.name!=='AbortError')failure()});
+  active();
+}
+function toggle(){if(a.paused||a.ended)start();else{++request;a.pause();active()}}
+function setLoop(y) {
+  repeat=y;pressed($('loop'),y);
+  $('loop').setAttribute('aria-label',(y?'Stop looping ':'Loop ')+$('range').textContent);
+  paint();
+}
+function selectVersion(i){
+  if(order[index]===i){if(a.paused)start();return}
+  const t=current();
+  order[index]=i;take=track.takes[i];
+  position=t<take.duration-.05?t:0;
+  update();
+  start(position);
+}
+const play='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1L19 10 3 19Z"/></svg>';
+const pause='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 2h5v16H3zm9 0h5v16h-5z"/></svg>';
+function update(){
+  document.title=track.title+' · '+take.name+' — Sound Studies';
+  $('label').textContent=take.label+' · '+take.name;
+  $('about').textContent=take.note;
+  $('raw').href='audio/'+take.id+'.mp3';
+  $('share').hidden=true;$('live').textContent='';
+  [...$('takes').children].forEach((b,i)=>pressed(b,i===order[index]));
+  seek.max=take.duration;
+  if(history.replaceState)history.replaceState(null,'','#'+take.id+(position>0?'~'+position.toFixed(2):''));
+  paint(position);
+}
+function select(i,go=false,t=0){
+  ++request;a.pause();
+  if(a.hasAttribute('src')){a.removeAttribute('src');a.load()}
+  index=i;track=db[index];take=track.takes[order[index]];
+  position=Math.min(t,take.duration-.1);pending=null;dragging=false;
+  $('error').hidden=true;
+  $('title').textContent=track.title;$('title').classList.toggle('long',track.title.length>10);
+  $('index').textContent=String(i+1).padStart(2,'0')+' / '+db.length;
+  $('genre').textContent=track.genre;
+  $('focus').textContent=track.focus;
+  $('range').textContent=track.window.map(v=>time(Math.round(v))).join('–');
+  const many=track.takes.length>1;
+  $('versions').textContent=many?'Compare takes':'Listening note';
+  $('sync').textContent=many?(track.takes[0].duration===track.takes[1].duration?'Keeps your place':'Different lengths'):'';
+  const row=$('takes');row.replaceChildren();row.hidden=!many;row.style.setProperty('--n',track.takes.length);
+  track.takes.forEach((v,k)=>{
+    let b=node('button','');b.append(node('span',v.label),document.createTextNode(v.name));
+    b.setAttribute('aria-label','Play '+v.label+' '+v.name);b.onclick=()=>selectVersion(k);
+    row.append(b);
+  });
+  [...$('features').children].forEach((b,k)=>pressed(b,k===index));
+  [...$('list').querySelectorAll('button')].forEach((b,k)=>{
+    b.setAttribute('aria-current',String(k===index));b.lastElementChild.innerHTML=play;
+  });
+  setLoop(false);update();
+  if(go)start(position);else active();
+}
+function choose(k){
+  if(index===k)toggle();else select(k,true);
+  if(!wide())$('listen').scrollIntoView({block:'start'});
+}
+db.forEach((r,i)=>{
+  if(i<3){const t=node('button',r.title);t.onclick=()=>choose(i);$('features').append(t)}
+  const b=node('button',''), info=node('span',''),icon=node('span','');
+  info.append(node('b',r.title),node('small',r.genre));icon.innerHTML=play;
+  b.setAttribute('aria-label',r.title+' · '+r.takes.length+(r.takes.length===1?' take':' takes'));
+  b.append(node('span',String(i+1).padStart(2,'0'),'num'),info,node('span',r.takes.length===1?'1 take':r.takes.length+' takes','many'),icon);
+  b.onclick=()=>{ $('find').blur();choose(i) };$('list').append(b);
+});
+const empty=node('p','No studies match. Try another title or style.');empty.id='empty';empty.hidden=true;$('list').append(empty);
+$('find').oninput=e=>{
+  let q=e.target.value.toLowerCase().trim(),count=0,mixes=0;
+  [...$('list').querySelectorAll('button')].forEach((b,k)=>{
+    const r=db[k];b.hidden=!(r.title+' '+r.genre).toLowerCase().includes(q);
+    if(!b.hidden){count++;mixes+=r.takes.length}
+  });
+  empty.hidden=!!count;
+  $('count').textContent=count+' · '+mixes+(mixes===1?' take':' takes');
+  $('list').scrollTop=0;
+};
+$('play').onclick=toggle;
+$('start').onclick=()=>{setLoop(false);start(0)};
+$('loop').onclick=()=>{setLoop(!repeat);if(repeat)start(track.window[0])};
+seek.oninput=()=>{dragging=true;paint(Number(seek.value))};
+seek.onchange=()=>{
+  const t=Number(seek.value);dragging=false;
+  if(repeat&&(t<track.window[0]||t>=track.window[1]))setLoop(false);
+  at(t);
+};
+seek.onpointercancel=()=>{dragging=false;paint()};
+seek.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();setLoop(false);at(current()+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?5:1));
+};
+a.onloadedmetadata=()=>{if(pending!==null)at(pending)};
+a.oncanplay=()=>{if(pending!==null)at(pending)};
+a.onplay=a.onpause=active;a.ontimeupdate=refresh;
+a.onerror=()=>{if(a.hasAttribute('src')&&a.error)failure()};
+a.onended=()=>{if(repeat)start(track.window[0]);else active()};
+$('copy').onclick=async()=>{
+  const t=current();
+  const url=location.href.split('#')[0]+'#'+take.id+'~'+t.toFixed(2);
+  clearTimeout(shareTimer);
+  try{
+    await navigator.clipboard.writeText(url);
+    $('live').textContent='Link copied · '+track.title+' '+take.label+' at '+time(t);
+    shareTimer=setTimeout(()=>{$('live').textContent=''},4000);
+  }catch{
+    $('share').hidden=false;$('share').value=url;$('share').select();
+    $('live').textContent='Copy this link to share the moment.';
+  }
+};
+function routed(){
+  const [id,seconds]=location.hash.slice(1).split('~');
+  const i=db.findIndex(x=>x.takes.some(t=>t.id===id));
+  if(i<0)return false;
+  order[i]=db[i].takes.findIndex(t=>t.id===id);
+  select(i,false,Math.max(0,Number(seconds)||0));
+  return true;
+}
+window.addEventListener('hashchange',routed);
+window.addEventListener('resize',()=>paint());
+if(!routed())select(0);
+})();
+</script>
+</body></html>
