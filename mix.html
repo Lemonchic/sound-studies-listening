@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e191f">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' ; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; media-src 'self' blob: ; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
+<title>Mix room · Sound Studies</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0e191f;--fg:#eef6f5;--quiet:#aabdc5;--line:#354956;--panel:#172931;--mint:#a3efd2;--orange:#ffc595;--ink:#11232c;--mono:ui-monospace,"SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace;font:16px/1.46 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+body{margin:0 auto;width:min(1240px,100%);padding:0 clamp(20px,4.4vw,60px) env(safe-area-inset-bottom)}
+body,input,select,button,textarea{font-family:inherit}
+button,select,input,summary,a{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{color:inherit;text-decoration:none}
+button{font-size:.91rem;min-height:44px;background:var(--panel);padding:8px 13px;border:1px solid #3c5260;border-radius:9px;font-weight:550;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.24;transition:background .12s,color .12s,border-color .12s}
+button:hover,a:hover{filter:brightness(1.16)}
+button:hover{border-color:#81a09f}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.42;pointer-events:none}
+button.plain{border-color:transparent;background:transparent;color:var(--quiet);padding-inline:6px}
+button.plain:hover{color:var(--mint)}
+button[aria-pressed=true],button.on,#pin{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+:focus-visible,.head:focus-within,.meter:focus-within{outline:2px solid var(--orange);outline-offset:3px}
+svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+header,footer,.brand,nav,.head,.topline,.controls,.timebar,.kicker,.deskTop,.scope,.under,.slots,.nameRow,.export,.linehead,.switches,.ruler,.marks,.savedRow{display:flex;align-items:center}
+header,footer,.topline,.kicker,.under{justify-content:space-between}
+header{height:74px;border-bottom:1px solid var(--line);gap:22px}
+.brand{font-size:1.12rem;font-weight:640;letter-spacing:-.4px;gap:11px;color:var(--mint)}
+.brand svg{height:29px;width:33px}
+.over,footer,.tag,.tiny,.ctrlName{text-transform:uppercase;letter-spacing:.11em;font:500 .72rem/1.45 var(--mono);color:var(--quiet)}
+nav{margin-left:auto;gap:17px}
+#saves{background:#1b3c37;color:var(--mint);border-color:#437267}
+footer{min-height:68px;border-top:1px solid var(--line);margin-top:33px}
+main{display:grid;grid-template-columns:minmax(0, .84fr) minmax(0,1.26fr);gap:clamp(23px,3vw,48px);margin-top:30px}
+.left{min-width:0;align-self:start;position:sticky;top:18px}
+.topline{min-height:25px;gap:6px}
+#record{font-size:.82rem;color:var(--mint)}
+.head{position:relative;width:fit-content;max-width:100%;margin:7px 0 19px;gap:12px}
+h1{font-size:clamp(2.1rem,4.35vw,3.8rem);letter-spacing:-.067em;font-weight:610;line-height:1.06}
+.head svg{color:var(--mint);border-radius:100%;height:34px;width:34px;border:1px solid #405b63;padding:6px;margin-top:7px}
+.head select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font:500 1rem system-ui;cursor:pointer}
+select option{background:#101a22;color:white}
+#deck{position:relative;border:1px solid #36515b;background:#182c35;border-radius:15px;padding:17px 17px 12px}
+.controls{gap:15px}
+#play{width:55px;height:55px;border-radius:50%;border:0;background:var(--mint);color:var(--ink);flex:none}
+#play svg{width:24px;height:24px}
+#repeat{width:44px;padding:5px;border-radius:10px}
+#repeat:not([aria-pressed=true]){background:transparent;color:#bad1d7}
+#repeat svg{width:22px;height:22px}
+.meter{height:76px;position:relative;flex:1}
+.meter canvas,.meter input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.meter input{opacity:0}
+.timebar{height:40px;gap:8px;color:#b1c9d2;font:500 .79rem var(--mono)}
+#part{margin-left:auto;color:var(--orange)}
+#start{min-width:38px;margin-left:-7px}
+#segments{display:flex;gap:4px;padding-top:4px}
+#segments button{min-width:0;flex:1;border:0;border-radius:4px;background:#283f49;min-height:39px;font:500 .77rem var(--mono);color:#bfced6;position:relative;padding:0 2px}
+#segments button[aria-pressed=true]{color:var(--ink);background:var(--orange)}
+#segments button.now:after{content:"";position:absolute;left:8px;right:8px;height:3px;border-radius:2px;bottom:4px;background:currentColor}
+#segments button.changed:before{content:"";position:absolute;right:4px;top:4px;background:currentColor;border-radius:50%;height:4px;width:4px}
+#transport{font-size:.84rem;margin-top:8px;color:var(--mint)}
+#transport:empty{display:none}
+#transport.error,#status.error{color:#ffb599}
+.recipes{margin-top:23px}
+h2{font-size:1.08rem;letter-spacing:-.026em;font-weight:610}
+.kicker{gap:10px}
+#which{font-size:.81rem;color:var(--quiet)}
+#presets{display:grid;grid-template-columns:1fr 1.15fr 1.08fr;gap:7px;margin:12px 0 11px}
+#presets button{padding-inline:7px;min-height:47px}
+#presets svg{height:16px;width:16px}
+#reason,.sideText,.tiny,.hint{color:var(--quiet);font-size:.9rem;line-height:1.5}
+#reason{min-height:3em}
+.compare{border-top:1px solid var(--line);padding-top:7px;margin-top:20px}
+#copyTo{color:var(--mint);font-size:.83rem;padding-right:0}
+.slots,.export{gap:8px}
+.slots button,.export button{flex:1}
+.slots button{justify-content:flex-start;min-width:0;gap:12px}
+.slots b{font:650 .83rem var(--mono)}
+.slots span{font-size:.87rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slots button[aria-pressed=true]{background:#233e41;border-color:#76b9ac;color:var(--mint)}
+.sideText{font-size:.8rem;margin:18px 0;color:#9bb2bb}
+.sideText span:not(:empty){display:block;color:var(--orange);margin-top:8px}
+.desk{border-left:1px solid var(--line);padding-left:clamp(24px,3vw,44px);min-width:0}
+.deskTop{gap:8px}
+.deskTop h2{margin-right:auto;font-size:1.55rem;letter-spacing:-.045em}
+#redo svg{transform:scaleX(-1)}
+.deskTop button{font-size:.83rem}
+.scope{gap:6px;margin:9px 0 3px}
+.scope span{color:var(--quiet);font-size:.86rem;margin-right:5px}
+.scope button{border-radius:8px;font-size:.84rem;min-height:40px}
+.scope button[aria-pressed=true]{background:#263e46;border-color:#779a9e;color:var(--fg)}
+#editHint{font-size:.87rem;padding-top:8px;color:var(--orange)}
+.lane{--color:var(--mint);padding:13px 0 17px;border-bottom:1px solid var(--line);min-width:0}
+.lane:nth-child(2){--color:#a6cfff}
+.lane:nth-child(3){--color:#ffc795}
+.lane:nth-child(4){--color:#d2b9f1}
+.linehead{gap:10px;margin-bottom:8px}
+.linehead h3{margin-right:auto;font-size:1.09rem;letter-spacing:-.025em;font-weight:630;display:flex;align-items:center;gap:9px}
+.linehead h3 small{font:500 .7rem var(--mono);letter-spacing:.03em;color:var(--quiet)}
+.linehead button{flex:none;padding:0;min-height:37px;width:37px;border-radius:50%;background:transparent;color:var(--quiet)}
+.linehead button[aria-pressed=true]{background:var(--color);color:#11232b;border-color:var(--color)}
+.linehead button.hear[aria-pressed=true]{background:transparent;color:var(--color)}
+.linehead button.hear{border:1px solid transparent}
+.linehead output{font:500 .73rem var(--mono);color:var(--quiet);min-width:47px;text-align:right}
+.linehead input{min-width:40px;width:24%;height:34px;accent-color:var(--color);margin:0}
+.ctrlName{flex:none;min-width:60px;font-size:.67rem}
+.switches{gap:6px;min-width:0}
+.switches+.switches{margin-top:6px}
+.switches button{flex:1;min-width:0;min-height:41px;padding:6px 5px;font-size:.867rem;font-weight:540;border-color:#324854;background:#162730;color:#ccdae0}
+.switches button[aria-pressed=true]{background:var(--color);border-color:var(--color);color:#11232b}
+.lane.muted h3{color:#acbdc5}
+.lane.muted .switches button{background:#122029;border-color:#2b404a;color:#9fb0bb}
+.lane.muted .switches button[aria-pressed=true]{border-color:#637985;color:#d9e3e7}
+.lane.muted .linehead button:first-child{color:#adc1cc}
+.under{margin:12px 0 0;gap:3px}.under button{font-size:.84rem;padding:6px 0}
+#roll{color:var(--mint)}
+dialog{background:var(--bg);border:1px solid #46616e;color:var(--fg);width:min(94vw,466px);max-height:88dvh;padding:14px 22px 24px;border-radius:18px}
+dialog::backdrop{background:#050a0dd9}
+dialog h2{font-size:1.47rem}
+dialog p{margin:10px 0;font-size:.95rem;color:#c1d2db}
+dialog b{color:var(--mint)}
+#close{width:44px;border-radius:50%;background:var(--panel)}
+#fileSource{margin:10px 0 16px;color:var(--mint);font-weight:550}
+#filePane label{font-size:.86rem;color:var(--quiet)}
+#filePane .tiny{font-family:inherit;font-size:.8rem;letter-spacing:0;text-transform:none;margin-bottom:0}
+.nameRow{gap:10px;margin:5px 0 9px}
+.nameRow input,textarea{min-width:0;flex:1;padding:10px;border-radius:8px;cursor:text;border:1px solid #49616c;background:#152731;color:var(--fg);font-size:1rem}
+textarea{width:100%;margin-top:5px;font-size:.8rem}
+#saved{max-height:26vh;overflow:auto}
+.savedRow{gap:10px;border-top:1px solid var(--line)}
+.savedRow button:first-child{margin-right:auto;text-align:left;overflow-wrap:anywhere}
+.export{margin:10px 0 0}
+.export button{font-size:.86rem;padding-inline:5px}
+#status{font-size:.85rem;color:var(--mint)}
+#status:empty{display:none}
+@media(min-width:861px) and (max-width:1110px){main{grid-template-columns:minmax(0, .89fr) minmax(0,1.22fr);gap:24px}.desk{padding-left:23px}.switches button{font-size:.78rem}.ctrlName{min-width:52px;font-size:.61rem}#presets button{font-size:.84rem}.left{position:static}.linehead{gap:7px}body{padding-inline:28px}}
+@media(max-height:760px){.left{position:static}}
+@media(max-width:860px){
+body{max-width:630px;width:100%;padding-inline:clamp(14px,4vw,24px)}
+header{height:58px;gap:6px}.brand{font-size:1.01rem;gap:7px}.brand svg{width:26px}
+nav{gap:7px}nav button{font-size:.84rem}#saves{padding-inline:9px;min-height:40px}
+header .over{display:none}
+main{display:block;margin-top:14px}
+.left{position:static;display:contents}
+main{display:flex;flex-direction:column;gap:0}
+.desk{border:0;padding:0;order:3}
+.sideText{order:6}
+.compare{order:4;margin-top:12px}
+.head{margin:3px 0 11px}h1{font-size:clamp(2.4rem,10vw,3rem)}
+.head svg{width:29px;height:29px}
+#deck{position:sticky;top:0;z-index:5;margin-inline:-3px;padding:10px 13px 10px;border-radius:12px;box-shadow:0 6px 0 #0e191f}
+.meter{height:47px}.controls{gap:12px}#play{width:46px;height:46px}
+.timebar{height:32px;font-size:.74rem}
+#segments{padding-top:4px}#segments button{min-height:34px}
+#repeat{min-height:40px;width:40px}
+.recipes{margin-top:16px}
+#presets{margin:8px 0;gap:6px}
+#presets button{font-size:.87rem;min-height:42px}
+#reason{font-size:.86rem;min-height:auto}
+h2{font-size:1rem}
+.deskTop{margin-top:10px}.deskTop h2{font-size:1.24rem}
+.scope{margin:1px 0 0}
+.scope button{min-height:39px;padding:6px 11px}
+.linehead{gap:6px;margin-bottom:5px}
+.linehead h3{font-size:1.02rem}
+.linehead input{width:22%}
+.ctrlName{min-width:49px;letter-spacing:.04em;font-size:.618rem}
+.switches{gap:4px}
+.switches button{min-height:43px;font-size:.82rem;padding-inline:2px}
+.lane{padding:10px 0 13px}
+footer{margin-top:6px;font-size:.63rem}
+}
+@media(max-width:390px){.linehead h3 small{display:none}.ctrlName{min-width:42px;font-size:.58rem}.linehead output{font-size:.68rem;min-width:42px}.switches button{font-size:.79rem}#presets button{font-size:.83rem;padding-inline:4px}.over{letter-spacing:.05em;font-size:.66rem}.scope span{font-size:.78rem}.scope button{font-size:.8rem}#record{font-size:.78rem}.brand{font-size:.94rem}.under button{font-size:.79rem}}
+@media(max-width:355px){.brand span{font-size:.86rem}.brand svg{width:20px}nav{gap:1px}#saves svg{display:none}.ctrlName{position:absolute;clip-path:inset(100%);width:1px}.switches button{font-size:.8rem}.scope{gap:4px}.scope span{font-size:.71rem}.scope button{padding-inline:7px}.linehead output{font-size:.66rem}#which{font-size:.74rem}.deskTop button{font-size:.79rem}.topline .over{font-size:.615rem}#record{font-size:.72rem}}
+@media(max-height:580px){#deck{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.listenHere{font-size:.84rem;min-height:28px;border:none;padding:1px 4px;color:var(--mint);background:transparent;text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:480px){footer span:last-child{text-align:right}footer{gap:12px}.ctrlName{font-size:.64rem;letter-spacing:0;min-width:44px}.linehead output{font-size:.74rem}.linehead button:first-child{width:39px;min-height:39px}.switches button{min-height:44px}.lane.muted h3 small{display:inline}.linehead h3 small{font-size:.67rem}}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-brand" viewBox="0 0 32 28"><path d="M2 12v4M9 6v16M16 2v24M23 8v12M30 11v6" stroke-width="3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8Z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M6 6v12M18 5 9 12l9 7Z"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="m15 2 3 3-3 3M5 11V9a4 4 0 0 1 4-4h9m-9 17-3-3 3-3m10-3v2a4 4 0 0 1-4 4H6"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 4 4 9l5 5M4 9h10a6 6 0 0 1 0 12h-2"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .9-5.3 4.9 1.7 7-6.4-3.6-6.4 3.6 1.7-7L2 9.4l7-.9Z"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path d="M12 3v9M6.5 6.5a8 8 0 1 0 11 0"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-phones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="13" width="5" height="7" rx="1"/><rect x="16" y="13" width="5" height="7" rx="1"/></symbol>
+<symbol id="i-disk" viewBox="0 0 24 24"><path d="M4 4h13l3 3v13H4ZM8 4v6h7V4M8 20v-6h8v6"/></symbol>
+<symbol id="i-lines" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18M8 3v4M16 10v4M10 17v4"/></symbol>
+</defs></svg>
+<header><a class="brand" id="home" href="index.html"><svg><use href="#i-brand"/></svg><span>Sound Studies</span></a><span class="over">Mix room</span>
+<nav><button class="plain" id="help">Guide</button><button id="saves"><svg><use href="#i-disk"/></svg>Save mix</button></nav>
+</header>
+<main>
+<section class="left" aria-label="Player">
+  <div class="topline"><span class="over" id="kind"></span><a id="record" href="index.html">Hear recording ↗︎</a></div>
+  <div class="head"><h1 id="name">Click In</h1><svg><use href="#i-drop"/></svg><select id="tracks" aria-label="Choose a track"></select></div>
+  <section id="deck">
+    <div class="controls">
+      <button id="play" aria-label="Play" title="Play or pause"><svg><use href="#i-play"/></svg></button>
+      <div class="meter"><canvas id="wave" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="20" value="0" step=".001" aria-label="Seek through track"></div>
+      <button id="repeat" aria-label="Loop selected section" aria-pressed="false" title="Loop selected section"><svg><use href="#i-loop"/></svg></button>
+    </div>
+    <div class="timebar"><button id="start" class="plain" title="Back to start" aria-label="Back to start"><svg><use href="#i-back"/></svg></button><time id="clock">0:00.0 / 0:20</time><span id="part"></span></div>
+    <div id="segments" role="group" aria-label="Choose a passage"></div>
+    <div id="transport" role="status" aria-live="polite"></div>
+  </section>
+  <section class="recipes" aria-label="Starting combinations">
+    <div class="kicker"><h2>Starting mixes</h2><span id="which"></span></div>
+    <div id="presets"><button data-preset="base">Bare</button><button data-preset="pick"><svg><use href="#i-star"/></svg>My pick</button><button data-preset="alt">Contrast</button></div>
+    <p id="reason"></p>
+  </section>
+
+  <section class="compare">
+    <div class="kicker"><h2>Compare</h2><button class="plain" id="copyTo" title="Copy current mix to the other slot">Copy A to B</button></div>
+    <div class="slots"><button id="sideA" aria-pressed="true"><b>A</b><span>Bare</span></button><button id="sideB" aria-pressed="false"><b>B</b><span>My pick</span></button></div>
+  </section>
+  <div class="sideText"><p id="credit"></p><span id="local"></span></div>
+</section>
+<section class="desk" aria-label="Mix and arrange">
+  <div class="deskTop"><h2>Swap parts</h2><button id="undo" class="plain" disabled><svg><use href="#i-undo"/></svg>Undo</button><button id="redo" class="plain" disabled><svg><use href="#i-undo"/></svg>Redo</button></div>
+  <div class="scope"><span>Apply to</span><button aria-pressed="true" id="whole">Whole track</button><button aria-pressed="false" id="one">This section</button></div>
+  <div id="editHint" hidden></div>
+  <div id="lanes"></div>
+  <div class="under"><button id="roll" class="plain">Try a new combination</button><button id="reset" class="plain">Reset this slot</button></div>
+</section>
+</main>
+<footer><span>Sound Studies &nbsp; / &nbsp; Mix room</span><span id="count"></span></footer>
+<dialog id="dialog" aria-labelledby="modalName">
+  <div class="kicker"><h2 id="modalName">Save mix</h2><button aria-label="Close" class="plain" id="close"><svg><use href="#i-x"/></svg></button></div>
+  <div id="filePane">
+    <div id="fileSource"></div>
+    <label for="label">Mix name</label>
+    <div class="nameRow"><input id="label" maxlength="48" autocomplete="off"><button id="pin">Save here</button></div>
+    <div id="saved"></div>
+    <div class="export"><button id="share"><svg><use href="#i-copy"/></svg>Copy mix link</button><button id="waveOut"><svg><use href="#i-save"/></svg>Get WAV</button></div>
+    <label for="link" id="copyHint" hidden>Copy this link</label><textarea id="link" rows="3" readonly hidden></textarea>
+    <div class="export"><button id="jsonOut" class="plain">Download settings</button><button id="jsonIn" class="plain">Open settings</button><input id="loadfile" type="file" accept=".json,application/json" hidden></div>
+    <p id="status" role="status"></p>
+    <p class="tiny">Saved mixes stay in this browser. A link contains the active mix settings. It leaves out the name you typed. The WAV includes the whole performance, with any solo turned off.</p>
+  </div>
+  <div id="guidePane" hidden>
+    <p><b>1. Choose a track.</b> Tap its title above the waveform. Play the song, then try <b>My pick</b>. Click In starts with the rhythm section alone.</p>
+    <p><b>2. Switch while it plays.</b> The first row in a part selects a phrase. The next row changes its instrument. The clock keeps running. The power button mutes that part. Headphones play it alone.</p>
+    <p><b>3. Shape a passage.</b> Choose a section under the waveform. Use the loop button to hear it again. Select the section under <b>Apply to</b> for local changes. Whole-track changes replace the settings you touch across the song.</p>
+    <p><b>4. Compare A and B.</b> Each slot has its own mix. Copy your favorite across, then try one change. Undo and redo work in the active slot. Your edits stay here while you switch tracks.</p>
+    <p><b>5. Save a version.</b> Save it by name or export settings for another device. Send a mix link back with the moment you want to keep. There are no automatic uploads.</p>
+    <p class="tiny">Space plays or pauses. X switches A and B. L loops the selected passage. Left and right move between sections. A short wait on the first switch lets the next part load while the current one keeps playing.</p>
+  </div>
+</dialog>
+<script id="data" type="application/json">{"tracks":[{"slug":"click-in","title":"Click In","version":"click-in-v02","seconds":20.0,"bpm":"80","fresh":false,"subtitle":"20 s","sections":[[0,"Ticks"],[3.5,"Swing"],[6.5,"Turn"],[9.5,"Roll"],[12.5,"Return"],[15.5,"Last hit"]],"lanes":[["Line",["Late entry","Long arc","Chase"],["Felt steel","Harp","Thumb","Smoke"]],["Bass",["Held","Spaced","Reply"],["Round","Wire"]],["Drums",["Swing","Half time","Broken"],["Full","Rims"]],["Detail",["Flicks","Stitches"],["Brush","Wood"]]],"pick":[[0,1,-1],[0,0,0],[0,0,0],null],"alt":[[2,2,-1],[1,1,-2],[0,0,-1],[1,0,-6]],"base":[null,[0,0,0],[0,0,0],null],"why":"I’d keep the middle bare. The harp answers the ratchet only when the full kit lands.","wave":[70,48,32,59,38,28,89,87,81,76,81,79,66,59,56,87,85,73,68,60,56,78,79,76,68,58,82,75,62,68,58,49,42,88,84,70,50,41,44,43,32,26,86,77,63,63,58,68,55,47,44,87,84,76,59,68,59,72,76,66,51,39,33,30,46,62,75,73,67,85,84,71,53,42,32,22,55,51,85,77,63,58,58,65,56,52,48,86,85,89,80,60,42,38,36,34,83,67,51,41,50,61,72,83,67,86,86,69,52,44,43,42,58,51,85,77,75,66,79,71,78,85,71,90,86,76,65,57,49,72,79,66,79,71,69,64,72,74,58,77,66,99,99,74,57,75,72,50,73,68,88,82,67,60,65,68,64,63,56,89,86,77,66,56,47,46,82,66,53,46,77,76,55,62,53,50,46,88,91,86,79,62,37,37,35,32,68,86,83,78,100,95,74,65,61,87,85,73,60,57,57,84,81,75,58,53,73,53,51,50,45,43,39,74,65,50,33,25,20,19,16,14,12,12,12,13,11,12,11,12,10,10,10,8,7,5,4,3,1,0]},{"slug":"lee-shore","title":"Lee Shore","version":"lee-shore-v02","seconds":30.0,"bpm":"108","fresh":false,"subtitle":"","sections":[[0,"Strikes"],[4.44444,"Lift"],[8.88889,"Edge"],[13.33333,"Wind"],[17.22222,"Ridge"],[23.33333,"Home"]],"lanes":[["Line",["Ridge","Slope","Skipping"],["Harp","Felt steel","Smoke","Thumb"]],["Bass",["Roots","Spaced","Reply"],["Round","Wire"]],["Drums",["Pulse","Half time","Broken"],["Full","Rims"]],["Detail",["Flicks","Stitches"],["Brush","Wood"]]],"pick":[[0,0,1],[1,0,-2],[0,0,1],null],"alt":[[1,2,-1],[0,1,-2],[1,1,-1],[0,0,-6]],"base":[[0,0,0],[0,0,-2],[0,0,0],null],"why":"Let the low strikes answer the descending harp. Keep the gaps after the second hit.","wave":[77,68,46,49,44,35,66,60,43,46,41,36,36,75,67,43,30,40,52,52,75,59,51,36,39,40,76,70,51,48,39,47,46,69,59,46,48,51,54,43,76,64,45,30,44,40,70,64,40,28,29,25,13,85,77,62,47,35,34,33,45,41,67,57,48,45,44,41,71,75,56,93,71,60,70,64,39,64,66,51,87,72,51,40,36,42,76,72,88,96,80,53,52,40,39,37,64,87,89,57,48,41,100,80,76,63,92,89,65,62,74,55,37,64,57,92,85,60,41,35,24,17,75,65,95,92,56,47,46,43,39,49,72,92,86,51,34,93,95,73,81,62,97,80,61,72,69,57,61,67,58,92,75,48,44,32,30,73,76,59,94,80,49,46,39,23,45,66,82,90,69,36,18,100,85,77,69,83,88,65,60,42,38,34,69,63,84,75,52,47,40,29,29,25,16,41,41,40,37,35,74,52,40,40,39,25,68,63,44,44,40,40,36,28,25,28,30,31,28,17,7,4,3,2,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0]},{"slug":"black-ice","title":"Black Ice","version":"black-ice-v01","seconds":27.2,"bpm":"96","fresh":true,"subtitle":"","sections":[[0,"Thin air"],[5.0,"First step"],[10.0,"Weight"],[15.0,"Lift"],[20.0,"Alone"]],"lanes":[["Line",["Suspended","Undertow","Fracture"],["Smoke","Glass","Felt steel","Harp"]],["Bass",["Roots","Spaced","Reply"],["Round","Wire"]],["Drums",["Pulse","Half time","Broken"],["Full","Rims"]],["Detail",["Flicks","Stitches"],["Brush","Wood"]]],"pick":[[0,0,1],null,[0,0,-1],[0,0,-5]],"alt":[[1,1,-2],[1,0,-6],[0,0,-2],null],"base":[[0,0,0],[0,0,-2],[0,0,0],null],"why":"No bass here. Leave the last phrase hanging in the air as the beat runs out.","wave":[43,47,48,49,50,50,53,53,53,53,55,54,54,55,55,55,55,54,53,55,52,53,94,79,58,54,54,56,57,55,56,83,83,100,81,62,56,55,56,55,56,83,82,66,96,78,58,55,55,51,53,54,52,55,52,96,78,58,55,82,81,64,53,55,59,55,93,81,61,53,59,52,53,54,53,83,82,98,83,60,58,73,60,56,57,85,86,61,94,78,61,56,56,51,53,54,53,59,54,96,85,61,57,76,83,70,57,55,55,57,94,82,65,56,59,56,57,55,56,78,87,99,86,62,59,59,55,56,56,81,81,62,94,85,61,52,57,51,53,55,52,59,55,97,87,61,56,61,83,71,56,55,56,56,94,89,66,54,55,55,55,52,52,56,83,98,96,61,56,74,65,56,55,77,82,69,56,54,53,53,52,51,51,52,52,53,53,54,54,53,55,54,54,54,54,55,52,54,54,53,52,52,51,53,53,54,53,54,55,55,54,54,55,56,56,56,54,54,55,55,56,56,55,55,53,53,52,50,50,47,44,44,40,33,29,29,24,25,21,12]},{"slug":"downpour","title":"Downpour","version":"downpour-v02","seconds":61.473646,"bpm":"102","fresh":false,"subtitle":"","sections":[[0,"Pulse"],[9.41176,"Inside"],[18.82353,"Push"],[28.23529,"Space"],[37.64706,"Return"],[47.05882,"Answer"],[56.47059,"Home"]],"lanes":[["Line",["Top note","Pressure","Six drops"],["Smoke","Thumb","Harp","Felt steel"]],["Bass",["Roots","Spaced","Reply"],["Round","Wire"]],["Drums",["Pulse","Half time","Broken"],["Full","Rims"]],["Detail",["Flicks","Stitches"],["Brush","Wood"]]],"pick":[[1,0,0],[0,0,-3],[0,0,-2],[0,0,-4]],"alt":[[2,1,0],[1,1,-4],[2,1,-2],null],"base":[[0,0,0],[0,0,-2],[0,0,0],null],"why":"The line climbs twice before the drums answer. Keep the second lift sharper than the first.","wave":[94,70,53,62,70,45,51,52,55,91,62,63,49,84,62,53,44,57,94,70,66,94,80,78,61,49,61,85,77,66,57,59,75,54,53,50,94,86,64,66,93,68,61,56,53,90,82,76,61,61,67,56,51,53,48,94,60,64,91,67,63,54,40,57,100,63,63,59,75,65,47,68,36,94,70,63,96,87,82,48,57,58,96,72,76,64,56,82,54,51,47,93,83,66,67,95,79,67,58,63,61,86,78,65,63,83,55,84,70,54,94,81,76,56,71,94,86,54,52,90,70,79,57,57,83,87,55,53,94,56,85,72,93,67,97,53,47,93,77,77,67,70,81,83,43,37,94,93,71,64,92,80,50,53,59,60,92,73,59,53,80,55,51,76,49,94,70,66,90,83,82,65,53,60,86,72,64,62,63,85,58,56,55,93,84,67,65,94,70,63,58,56,92,80,81,75,67,85,62,80,68,50,94,62,67,85,69,67,59,36,53,92,67,76,70,77,66,47,29,33,90,60,57,60,54,56,56,56,29,14,6,3,1,0,0,0,0,0,0,0]},{"slug":"return-path","title":"Return Path","version":"return-path-v01","seconds":71.336625,"bpm":"88–108","fresh":false,"subtitle":"","sections":[[0,"Light"],[8.18182,"Air"],[15.99223,"Climb"],[23.14287,"Fall"],[30.13404,"Hover"],[37.87405,"Turn"],[45.05157,"Wide"],[51.71824,"Home"],[58.93366,"Open"]],"lanes":[["Line",["Thread","Clearing","Overlook"],["Harp","Felt steel","Thumb","Smoke"]],["Bass",["Roots","Spaced","Reply"],["Round","Wire"]],["Drums",["Pulse","Half time","Broken"],["Full","Rims"]],["Detail",["Flicks","Stitches"],["Brush","Wood"]]],"pick":[[1,1,0],[0,0,-4],[0,0,-3],null],"alt":[[0,0,0],null,[1,1,-4],[1,1,-5]],"base":[[0,0,0],[0,0,-2],[0,0,0],null],"why":"Leave room between the notes. The original tempo rises and falls under the soft metal.","wave":[51,53,48,45,59,55,51,47,36,12,52,53,51,52,52,46,58,53,64,59,39,39,36,32,56,55,47,92,75,61,86,88,53,51,85,68,64,84,58,39,81,83,46,37,76,32,67,79,51,58,86,68,60,90,82,58,77,73,40,63,74,42,61,88,51,70,93,64,67,84,32,85,78,38,81,82,74,87,80,68,79,64,73,88,74,59,82,58,62,94,74,66,80,70,65,77,46,38,81,39,25,44,42,41,44,47,47,43,40,16,58,56,50,48,50,46,54,55,52,52,52,54,58,55,61,55,52,84,66,55,92,65,61,85,69,60,95,82,56,85,97,63,91,78,74,82,84,57,93,59,73,86,72,65,87,57,74,85,57,99,90,76,89,80,69,89,55,69,85,59,62,92,42,62,90,66,93,75,76,86,79,73,92,64,61,83,65,35,89,60,60,79,79,41,64,100,33,62,50,41,32,27,23,20,16,37,36,68,64,38,29,23,38,69,70,41,32,26,24,38,39,37,32,29,26,23,20,2,0,0,0,0,0,0,0,0,0,0,0,0]},{"slug":"latchless","title":"Latchless","version":"latchless-v01","seconds":53.70475,"bpm":"134","fresh":false,"subtitle":"","sections":[[0,"Lift"],[3.58209,"Two steps"],[10.74627,"Latch"],[17.91045,"Turn"],[25.07463,"Open"],[35.8209,"Slide"],[42.98507,"Answer"],[50.14925,"Stop"]],"lanes":[["Line",["Climb","Catch","Off hand"],["Thumb","Harp","Felt steel","Smoke"]],["Bass",["Roots","Spaced","Reply"],["Round","Wire"]],["Drums",["Pulse","Half time","Broken"],["Full","Rims"]],["Detail",["Flicks","Stitches"],["Brush","Wood"]]],"pick":[[1,0,1],[1,0,-2],[0,0,-1],[0,0,-3]],"alt":[[0,1,-1],[0,0,-3],[1,1,0],[1,0,-5]],"base":[[0,0,0],[0,0,-2],[0,0,0],null],"why":"Let the bass settle. The short thumb strokes can carry the offbeats on their own.","wave":[42,61,59,47,26,50,43,17,64,63,56,58,47,56,39,40,72,65,95,61,75,60,89,70,78,62,86,74,60,86,91,61,81,57,91,75,35,80,92,40,77,67,86,80,64,62,41,57,75,65,91,62,73,60,100,70,76,62,86,78,60,88,91,62,81,57,76,69,27,72,94,47,81,66,85,79,60,67,96,57,76,70,94,51,70,56,89,65,77,60,85,82,70,80,88,54,84,58,93,69,51,76,92,54,75,64,89,74,56,65,51,65,64,56,43,53,46,58,48,32,62,54,40,31,53,54,45,31,43,62,66,53,34,56,51,23,63,64,63,55,50,54,44,49,72,65,90,58,77,64,87,71,78,63,87,72,59,89,51,56,81,62,87,65,46,74,93,55,77,64,87,75,59,68,89,62,80,65,96,58,65,64,90,64,76,66,92,77,62,78,89,59,81,66,86,67,54,75,90,51,78,66,89,82,62,73,91,57,75,71,100,54,74,64,90,72,73,54,87,76,68,79,32,60,76,26,5,1,0,0,0,0,0,0,0,0,0,0,0,0]},{"slug":"sea-change","title":"Sea Change","version":"sea-change-v01","seconds":26.5,"bpm":"96","fresh":false,"subtitle":"","sections":[[0,"Road"],[5.0,"Compass"],[7.5,"Out"],[12.5,"Back"],[17.5,"Rest"],[21.25,"Wave"],[23.75,"Shore"]],"lanes":[["Line",["Sun","Wake","Ripples"],["Felt steel","Thumb","Harp","Smoke"]],["Bass",["Roots","Spaced","Reply"],["Round","Wire"]],["Drums",["Pulse","Half time","Broken"],["Full","Rims"]],["Detail",["Flicks","Stitches"],["Brush","Wood"]]],"pick":[[0,0,0],[0,1,-3],[0,0,-1],[0,0,-3]],"alt":[[1,1,0],[1,0,-2],[2,1,0],null],"base":[[0,0,0],[0,0,-2],[0,0,0],null],"why":"Follow the descending line. A softer attack keeps the little steps above the bass clear.","wave":[99,62,62,54,52,50,46,39,76,64,57,87,64,52,57,53,78,72,47,69,62,70,92,81,70,59,52,55,76,44,24,67,52,78,80,57,73,64,55,53,48,42,68,58,50,98,73,55,58,51,42,47,40,80,63,48,85,67,55,64,59,60,80,54,34,68,63,78,85,71,61,52,48,72,55,49,70,60,50,79,58,37,75,56,47,46,45,66,59,68,100,84,63,66,56,54,51,29,20,76,54,79,83,59,59,52,52,74,52,47,65,57,54,85,65,55,58,52,78,68,44,70,66,56,86,73,57,70,57,53,49,37,38,66,67,100,95,59,64,56,56,52,41,29,76,58,50,82,59,49,58,56,80,69,48,65,57,44,51,55,52,52,50,48,48,47,46,33,34,36,37,35,33,22,39,45,44,44,41,40,31,53,53,50,49,50,50,41,40,40,42,53,91,74,57,55,40,37,81,51,44,49,49,81,79,55,53,46,44,62,47,40,48,38,31,91,68,51,49,46,46,42,39,26,23,19,8,3,3,2,1,1,1,1,1,0,0,0,0,0]},{"slug":"splinter","title":"Splinter","version":"splinter-v03","seconds":29.50698,"bpm":"86","fresh":true,"subtitle":"","sections":[[0,"Nick"],[5.5814,"Gaps"],[11.16279,"Climb"],[16.74419,"Brake"],[22.32558,"Release"]],"lanes":[["Line",["Edges","Loose wire","Blade"],["Thumb","Smoke","Harp","Felt steel"]],["Bass",["Roots","Spaced","Reply"],["Round","Wire"]],["Drums",["Pulse","Half time","Broken"],["Full","Rims"]],["Detail",["Flicks","Stitches"],["Brush","Wood"]]],"pick":[[0,0,0],[0,1,-2],[0,0,0],[0,0,-3]],"alt":[[1,1,-1],[1,0,-2],[1,1,-1],null],"base":[[0,0,0],[0,0,-2],[0,0,0],null],"why":"Keep the clipped spaces. The answer arrives in the third bar, before the dry break.","wave":[80,63,43,49,53,86,88,75,52,49,73,57,38,29,74,70,56,85,67,43,43,36,87,100,66,53,45,55,94,80,47,80,68,48,44,31,46,48,53,85,83,75,68,45,59,83,73,67,53,52,59,90,78,49,59,84,72,47,40,66,70,54,92,81,60,55,65,49,86,76,43,47,47,62,86,69,79,78,49,32,57,54,43,44,50,86,77,75,66,62,80,83,70,57,51,43,89,90,59,60,81,77,50,35,30,80,70,81,86,62,58,62,53,89,92,66,50,50,46,86,68,43,74,60,38,33,30,31,55,61,88,85,85,69,57,59,41,41,36,45,49,55,55,57,51,49,38,31,30,30,46,49,44,34,30,25,34,25,70,84,67,46,46,45,88,83,51,73,71,48,31,30,29,33,34,48,83,77,71,49,39,82,81,65,51,48,56,96,77,47,54,78,70,44,32,25,70,55,85,92,70,54,50,59,86,73,45,40,45,37,88,65,64,85,71,40,35,34,26,35,49,84,75,77,54,39,25,13,4,1,1,0,0,0,0,0,0,0,0,0]},{"slug":"click-in-switch","title":"Click In","version":"click-in-v03","seconds":24.0,"bpm":"80","fresh":false,"subtitle":"24 s","sections":[[0,"Taps"],[4.25,"Lift"],[7.25,"Turn"],[10.25,"Spin"],[14.75,"Return"],[17.75,"Rim"]],"lanes":[["Line",["Late entry","Long arc","Chase"],["Felt steel","Harp","Thumb","Smoke"]],["Bass",["Held","Spaced","Reply"],["Round","Wire"]],["Drums",["Swing","Half time","Broken"],["Full","Rims"]],["Detail",["Flicks","Stitches"],["Brush","Wood"]]],"pick":[[0,1,-1],[0,0,0],[0,0,0],null],"alt":[[2,2,-1],[1,1,-2],[0,0,-1],[1,0,-6]],"base":[null,[0,0,0],[0,0,0],null],"why":"Keep the first answer short. Bring it back over the last full drum hit.","wave":[66,37,26,59,32,34,21,77,51,36,65,34,91,93,84,83,84,75,73,68,95,84,64,61,57,86,92,82,65,88,77,72,65,61,53,94,83,59,45,45,44,35,91,89,68,68,73,61,50,46,92,83,68,73,67,81,77,56,45,35,31,69,57,81,69,90,82,59,46,34,59,61,93,90,67,60,69,58,56,54,89,85,95,69,48,40,36,85,81,51,42,70,58,84,66,92,86,56,47,45,62,60,89,78,64,64,66,58,54,49,89,80,63,48,37,65,67,96,93,76,58,78,58,87,69,94,85,66,53,44,81,76,80,75,80,66,78,60,80,74,99,90,61,82,78,78,71,95,94,75,61,75,65,63,48,92,82,71,54,49,89,77,67,51,85,80,69,58,54,51,96,88,96,74,50,38,36,39,40,37,29,100,92,83,78,95,88,75,66,63,89,85,67,55,78,62,63,59,43,34,83,63,44,30,39,23,15,79,74,49,36,23,15,11,12,94,85,77,76,72,61,42,34,27,27,23,18,15,15,13,12,11,10,9,8,7,6,4,2,0]},{"slug":"click-in-break","title":"Click In","version":"click-in-v04","seconds":26.5,"bpm":"80","fresh":false,"subtitle":"26.5 s","sections":[[0,"Ticks"],[3.5,"Swing"],[6.5,"Turn"],[9.5,"Out"],[12.5,"Back"],[17.0,"Rest"],[21.5,"Return"]],"lanes":[["Line",["Late entry","Long arc","Chase"],["Felt steel","Harp","Thumb","Smoke"]],["Bass",["Held","Spaced","Reply"],["Round","Wire"]],["Drums",["Swing","Half time","Broken"],["Full","Rims"]],["Detail",["Flicks","Stitches"],["Brush","Wood"]]],"pick":[[0,1,-1],[0,0,0],[0,0,0],null],"alt":[[2,2,-1],[1,1,-2],[0,0,-1],[1,0,-6]],"base":[null,[0,0,0],[0,0,0],null],"why":"Keep the first answer short. Bring it back over the last full drum hit.","wave":[78,42,66,41,94,98,94,90,89,75,70,95,92,76,68,60,93,88,79,89,91,82,78,63,55,98,81,61,46,48,37,93,93,70,70,76,61,52,93,92,83,74,73,83,78,60,43,38,50,69,82,75,92,84,64,47,27,63,93,88,85,63,72,61,58,90,92,96,85,59,40,38,89,73,57,46,68,90,79,94,94,64,49,46,65,55,92,82,67,72,67,61,65,98,86,65,63,51,86,64,49,79,64,73,64,54,95,92,89,73,51,63,57,94,80,68,70,70,56,53,100,89,76,86,75,57,41,35,35,36,72,68,82,89,91,75,56,40,62,63,93,83,65,66,75,59,46,95,92,69,54,39,79,81,91,66,34,41,34,19,70,74,54,36,41,26,18,53,61,75,68,70,62,56,80,86,63,56,56,48,45,43,42,70,53,51,72,64,83,65,43,83,80,80,95,95,79,66,76,67,67,94,93,83,71,55,90,80,71,51,84,72,69,56,51,98,94,92,66,42,39,35,53,40,38,100,92,85,90,83,67,48,38,26,23,16,11,6,3,1]}],"offline":false}</script>
+<script>"use strict";
+const $=id=>document.getElementById(id);
+const db=JSON.parse($("data").textContent);
+const music=db.tracks;
+const baseURL=db.home || new URL("mix.html",document.baseURI).href.split("#")[0].split("?")[0];
+const clone=x=>JSON.parse(JSON.stringify(x));
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const dbGain=d=>10**(d/20);
+const pressed=(button,yes)=>button.setAttribute("aria-pressed",String(Boolean(yes)));
+const clock=(s,dp=false)=>{const a=Math.max(0,Math.floor(s*10+.0001));return Math.floor(a/600)+":"+String(Math.floor(a/10)%60).padStart(2,"0")+(dp?"."+a%10:"")};
+const icons=code=>'<svg aria-hidden="true"><use href="#i-'+code+'"/></svg>';
+function node(tag,text,css){const el=document.createElement(tag);if(text!=null)el.textContent=text;if(css)el.className=css;return el}
+function status(text,bad=false){$("transport").textContent=text;$("transport").classList.toggle("error",bad)}
+const R=48000, cache=new Map(),historyBySong=new Map();
+let song,room,ctx,dec,mix=null,active=null,playhead=0,playing=false,requesting=false,queued=false,painting=false;
+let nextEdit=0,chosen=0,localEdit=false,loop=false,solo=-1,scrub=false,peakSamples,resetTimer=0;
+const side=()=>room.side;
+const slot=()=>room.sides[room.side];
+const rows=()=>slot().rows;
+const empty=()=>({rows:[],past:[],future:[]});
+function preset(s,kind){
+  return s[kind].map((cell,i)=>{
+    const tuple=cell?[...cell,1]:[i===0?1:0,s.pick[i]?.[1]||0,i===3?-3:0,0];
+    return s.sections.map(()=>[...tuple])
+  });
+}
+function validate(s,v){
+  if(!Array.isArray(v)||v.length!==s.lanes.length)throw Error("Wrong number of parts");
+  v.forEach((lane,i)=>{
+    if(!Array.isArray(lane)||lane.length!==s.sections.length)throw Error("Wrong number of sections");
+    for(const c of lane){
+      if(!Array.isArray(c)||c.length!==4||!c.every(Number.isInteger)||
+         c[0]<0||c[0]>=s.lanes[i][1].length||c[1]<0||c[1]>=s.lanes[i][2].length||
+         c[2]<-18||c[2]>5||![0,1].includes(c[3]))throw Error("Invalid mix settings");
+    }
+  });
+  return clone(v)
+}
+function here(t){
+ let i=song.sections.length-1;
+ while(i>0&&t<song.sections[i][0]-.00005)i--;
+ return i
+}
+function span(){return [song.sections[chosen][0],song.sections[chosen+1]?.[0]??song.seconds]}
+function position(t=ctx?.currentTime||0){
+ if(!active)return playhead;
+ const p=active.offset+Math.max(0,t-active.time);
+ return active.loop&&p>=active.end?active.start+(p-active.end)%(active.end-active.start):Math.min(p,active.length)
+}
+function draw(){
+ const canvas=$("wave"),bb=canvas.getBoundingClientRect(),px=Math.min(2,window.devicePixelRatio||1);
+ const w=Math.round(bb.width*px),h=Math.round(bb.height*px);
+ if(!w||!h)return;
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ const g=canvas.getContext("2d");g.clearRect(0,0,w,h);
+ const frac=(scrub?+$("seek").value:position())/song.seconds;
+ const data=peakSamples||song.wave;
+ const bars=Math.max(24,Math.floor(bb.width/3.5)),bar=w/bars;
+ if(loop){let [a,b]=span();g.fillStyle="#ffc59519";g.fillRect(w*a/song.seconds,0,w*(b-a)/song.seconds,h)}
+ for(let i=0;i<bars;i++){
+  const scale=data.slice(Math.floor(i*data.length/bars),Math.ceil((i+1)*data.length/bars));
+  const size=Math.max(2*px,.90*h*Math.max(...scale)/100);
+  g.fillStyle=(i+.5)/bars<frac?"#a3efd2":"#87a5af";
+  g.fillRect(i*bar,(h-size)/2,bar*.64,size)
+ }
+ g.fillStyle="#ffc595";g.fillRect(Math.min(w-2*px,w*frac),0,2*px,h)
+}
+function collectWave(buf){
+ const left=buf.getChannelData(0),right=buf.getChannelData(1),v=[];
+ let high=.00001;
+ for(let i=0;i<240;i++){
+  let peak=0;
+  const end=Math.floor((i+1)*left.length/240);
+  for(let j=Math.floor(i*left.length/240);j<end;j+=4){
+    peak=Math.max(peak,Math.abs(left[j]),Math.abs(right[j]));
+  }
+  high=Math.max(high,peak);v.push(peak)
+ }
+ return v.map(t=>Math.round(100*Math.sqrt(t/high)))
+}
+function initContext(){
+ if(!ctx){
+   const Audio=window.AudioContext||window.webkitAudioContext;
+   ctx=new Audio();
+   const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+   dec=new Offline(2,1,R);
+ }
+ if(ctx.state!=="running")ctx.resume().catch(()=>status("Press play again to enable sound.",true))
+}
+async function bytes(slug,id){
+ const path="parts/"+slug+"/"+id;
+
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
+ try{
+  const res=await fetch(path+".mp3",{signal:controller.signal,credentials:"omit"});
+  if(!res.ok)throw Error("Could not load a part");
+  return await res.arrayBuffer()
+ }finally{clearTimeout(timer)}
+}
+async function sample(s,key){
+ const id=s.slug+"/"+key;
+ let v=cache.get(id);
+ if(v){cache.delete(id);cache.set(id,v);return v.promise}
+ v={size:0};
+ v.promise=bytes(s.slug,key).then(x=>dec.decodeAudioData(x)).then(buf=>{
+  if(Math.abs(buf.duration-s.seconds)>.085||buf.sampleRate!==R||buf.numberOfChannels!==2)throw Error("Part length differs");
+  v.size=buf.length*8;
+  let bytes=0;
+  for(const [k,q] of Array.from(cache.entries()).reverse()){
+   if(bytes>58*1024*1024&&q.size)cache.delete(k);else bytes+=q.size
+  }
+  return buf
+ }).catch(e=>{cache.delete(id);throw e});
+ cache.set(id,v);return v.promise
+}
+function audioKey(i,c){return c[3]?String(i)+c[0]+c[1]:null}
+function join(dest,buf,start,end,amount,left,right){
+ // Adjacent parts have the same absolute clock. Blend only the narrow seam.
+ const l=left?Math.min(480,start):0,r=right?Math.min(480,dest.length-end):0;
+ for(let ch=0;ch<2;ch++){
+  const d=dest.getChannelData(ch),x=buf.getChannelData(ch);
+  const a=Math.max(0,start-l),b=Math.min(x.length,d.length,end+r);
+  const u=Math.min(b,start+l),v=Math.min(b,end-r);
+  for(let j=a;j<u;j++)d[j]+=amount*x[j]*(j-a)/(2*l);
+  for(let j=u;j<v;j++)d[j]+=amount*x[j];
+  for(let j=v;j<b;j++)d[j]+=amount*x[j]*(end+r-j)/(2*r)
+ }
+}
+async function bounce(s,grid,isolated=-1,ok=()=>true){
+ const n=Math.round(s.seconds*R);
+ const dest=dec.createBuffer(2,n,R);
+ const parts=[];
+ for(let i=0;i<grid.length;i++){
+  if(isolated>=0&&i!==isolated)continue;
+  let at=0;
+  while(at<s.sections.length){
+    const c=grid[i][at],key=audioKey(i,c);
+    let next=at+1;
+    while(next<s.sections.length&&same(grid[i][next],c))next++;
+    if(key)parts.push([key,Math.round(s.sections[at][0]*R),Math.round((s.sections[next]?.[0]??s.seconds)*R),dbGain(c[2])]);
+    at=next;
+  }
+ }
+ // Limit simultaneous network requests. Bound decoded memory by using
+ // one passage group at a time even for dozens of custom changes.
+ const keys=[...new Set(parts.map(p=>p[0]))];
+ for(let k=0;k<keys.length;k+=2){
+    if(!ok())return null;
+    const two=keys.slice(k,k+2),sounds=await Promise.all(two.map(name=>sample(s,name)));
+    if(!ok())return null;
+    two.forEach((id,j)=>{
+      for(const [name,a,b,g] of parts)if(name===id)join(dest,sounds[j],a,b,g,a>0,b<n)
+    })
+ }
+ // Soft ceiling only for peaks above -2.6 dB. Avoid gain riding as a part mutes.
+ for(let c=0;c<2;c++){
+    const d=dest.getChannelData(c);
+    for(let i=0;i<d.length;i++){
+      const v=d[i],a=Math.abs(v);
+      if(a>.74)d[i]=Math.sign(v)*(.74+.155*Math.tanh((a-.74)/.155))
+    }
+ }
+ return dest
+}
+function playFace(){
+ const play=$("play"),on=playing||queued;
+ play.innerHTML=icons(on?"pause":"play");
+ play.setAttribute("aria-label",on?"Pause":"Play");
+}
+function silence(t){
+ if(!active)return;
+ const old=active;active=null;
+ const p=old.vol.gain;
+ p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);
+ p.linearRampToValueAtTime(0,t+.021);
+ old.src.onended=null;
+ try{old.src.stop(t+.024)}catch{}
+}
+function begin(startAt=null){
+ if(!ctx||!mix)return;
+ const vol=ctx.createGain(),src=ctx.createBufferSource();
+ let [a,b]=loop?span():[0,song.seconds],at=ctx.currentTime+.012;
+ let t=startAt===null?position(at):startAt;
+ if(t<a||t>=b-.004)t=a;
+ src.buffer=mix;
+ if(loop){src.loop=true;src.loopStart=a;src.loopEnd=b}
+ src.connect(vol);vol.connect(ctx.destination);
+ let replacement=Boolean(active);
+ silence(at);
+ vol.gain.setValueAtTime(0,at);vol.gain.linearRampToValueAtTime(1,at+(replacement?.021:.002));
+ active={src,vol,time:at,offset:t,start:a,end:b,length:song.seconds,loop};
+ src.onended=()=>{
+   if(active?.src!==src)return;
+   active=null;playing=false;playhead=song.seconds;queued=false;playFace();syncVideo(true);clockTick()
+ };
+ src.start(at,t);
+ playhead=t;playing=true;queued=false;playFace();syncVideo(startAt!==null);clockTick()
+}
+function pause(){
+ queued=false;playing=false;
+ if(active){playhead=position();silence(ctx.currentTime)}
+ playFace();syncVideo(true);clockTick()
+}
+async function render(start=false){
+ if(start){queued=true;playFace()}
+ if(!ctx)return;
+ const id=++nextEdit,s=song,box=clone(rows()),only=solo;
+ requesting=true;
+ const timer=setTimeout(()=>{if(id===nextEdit)status(playing?"Loading the new sound…":"Loading parts…")},280);
+ try{
+    const out=await bounce(s,box,only,()=>id===nextEdit);
+    if(id!==nextEdit||!out)return;
+    mix=out;requesting=false;peakSamples=collectWave(out);
+    status(peakSamples.some(Boolean)?(only>=0?"Solo · "+s.lanes[only][0]:""):"Silent mix. Turn on a part or clear solo.");
+    if(playing||queued)begin();else clockTick();
+ }catch(e){
+    if(id!==nextEdit)return;
+    requesting=false;queued=false;mix=null;pause();
+    status("A part didn’t load. Press Play to retry.",true)
+ }finally{clearTimeout(timer)}
+}
+function toggle(){
+ if(playing||queued){pause();return}
+ try{
+   initContext();if(playhead>=song.seconds-.02)playhead=loop?span()[0]:0;
+   if(mix&&!requesting)begin(playhead);else render(true)
+ }catch{status("Audio is unavailable in this browser.",true);queued=false;playFace()}
+}
+function seekTo(t){
+ playhead=Math.max(0,Math.min(t,song.seconds-.001));
+ if(playing&&mix)begin(playhead);else {clockTick();syncVideo(true)}
+}
+function pickSection(k,jump=true){
+ chosen=Math.max(0,Math.min(song.sections.length-1,k));
+ refresh();
+ if(jump)seekTo(span()[0])
+}
+function toggleLoop(){
+ if(!loop&&!localEdit)chosen=here(position());
+ loop=!loop;
+ if(playing&&mix)begin(loop&&here(position())!==chosen?span()[0]:position());
+ else if(loop&&here(position())!==chosen)playhead=span()[0];
+ refresh();clockTick()
+}
+function clockTick(){
+ const t=scrub?+$("seek").value:position(),h=here(t);
+ if(!scrub)$("seek").value=t;
+ $("clock").textContent=clock(t,true)+" / "+clock(song.seconds,true);
+ $("part").textContent=(loop?"↻ ":"")+song.sections[h][1];
+ [...$("segments").children].forEach((el,k)=>el.classList.toggle("now",k===h));
+ if(!loop&&!localEdit&&chosen!==h){chosen=h;refresh()}
+ draw()
+}
+let lastFrame=0;
+function tick(now){
+ if(playing&&now-lastFrame>=40){lastFrame=now;clockTick();syncVideo(false)}
+ requestAnimationFrame(tick)
+}
+
+function makeButton(text,action,label,css){
+ const b=node("button",text,css);
+ if(label){b.setAttribute("aria-label",label);b.title=label}
+ b.onclick=action;return b
+}
+function edit(apply){
+ const state=slot(),before=clone(state.rows);
+ apply(state.rows);
+ if(same(before,state.rows))return;
+ state.past.push(before);
+ if(state.past.length>60)state.past.shift();
+ state.future=[];change()
+}
+function restore(reverse=false){
+ const state=slot(),source=state[reverse?"future":"past"],dest=state[reverse?"past":"future"];
+ if(source.length){dest.push(state.rows);state.rows=source.pop();change()}
+}
+function change(){
+ refresh();render();clockTick()
+}
+function modify(i,k,v){
+ edit(grid=>{
+  grid[i].forEach((z,index)=>{
+   if(localEdit&&index!==chosen)return;
+   z[k]=v;
+   if(k===0||k===1)z[3]=1
+  })
+ })
+}
+function nameMix(g,lower=false){
+ if(same(g,preset(song,"pick")))return "My pick";
+ if(same(g,preset(song,"alt")))return "Contrast";
+ if(same(g,preset(song,"base")))return song.title==="Click In"?"Bare":"Draft";
+ return lower?"Custom":"Your mix"
+}
+function selectSlot(n){
+ if(room.side===n)return;
+ room.side=n;solo=-1;change()
+}
+function loadPreset(key){
+ solo=-1;
+ const pat=preset(song,key),before=clone(rows());
+ edit(g=>g.forEach((lane,i)=>lane.forEach((c,j)=>{
+   if(!localEdit||j===chosen)g[i][j]=pat[i][j]
+ })));
+ if(same(rows(),before))change()
+}
+function applyLabel(i){
+ const lane=rows()[i],a=lane[chosen],w=lane.some(x=>!same(x,lane[0]));
+ return localEdit?a:w?a:lane[0]
+}
+function buildDesk(){
+ const box=$("lanes");box.replaceChildren();
+ song.lanes.forEach(([name,phrases,tones],i)=>{
+    const lane=node("section",null,"lane");lane.setAttribute("aria-label",name);lane.dataset.lane=i;
+    const hd=node("div",null,"linehead");
+    const on=makeButton(null,()=>modify(i,3,applyLabel(i)[3]?0:1),"Enable "+name,"power");
+    on.innerHTML=icons("off");
+    const title=node("h3",name);title.append(node("small"));
+    const hear=makeButton(null,()=>{solo=solo===i?-1:i;change()},"Solo "+name,"hear");hear.innerHTML=icons("phones");
+    const level=node("input");level.type="range";level.min=-18;level.max=5;level.step=1;level.id="level"+i;level.setAttribute("aria-label",name+" level in decibels");
+    const number=node("output");number.htmlFor=level.id;
+    level.oninput=()=>{number.textContent=(level.value>0?"+":"")+level.value+" dB"};
+    level.onchange=()=>modify(i,2,+level.value);
+    hd.append(on,title,hear,level,number);lane.append(hd);
+    [phrases,tones].forEach((arr,r)=>{
+       const group=node("div",null,"switches");group.role="group";const title=r?"Sound":"Phrase";
+       group.setAttribute("aria-label",name+" "+title.toLowerCase());
+       group.append(node("span",title,"ctrlName"));
+       arr.forEach((label,k)=>{
+          const btn=makeButton(label,()=>modify(i,r,k),name+" · "+label);
+          group.append(btn);
+       });
+       lane.append(group)
+    });
+    box.append(lane)
+ });
+ const seg=$("segments");seg.replaceChildren();
+ song.sections.forEach(([time,name],j)=>{
+   const txt=String(j+1).padStart(2,"0");
+   const b=makeButton(txt,()=>pickSection(j),txt+" · "+name+" at "+clock(time,true));
+   seg.append(b)
+ })
+}
+function refresh(){
+ const all=rows(),title=nameMix(all);
+ $("which").textContent=(side()?"B":"A")+" · "+title;
+ $("editHint").hidden=!localEdit;
+ $("editHint").textContent="Changing "+song.sections[chosen][1]+" only, "+span().map(t=>clock(t,true)).join("–")+".";
+ $("one").textContent=localEdit?song.sections[chosen][1]:"This section";
+ pressed($("one"),localEdit);pressed($("whole"),!localEdit);pressed($("repeat"),loop);
+ $("undo").disabled=!slot().past.length;$("redo").disabled=!slot().future.length;
+ document.querySelectorAll("[data-preset]").forEach(b=>pressed(b,same(all,preset(song,b.dataset.preset))));
+ $("reason").textContent=title==="My pick"?song.why:title==="Bare"?"Just the kit and a held bass. Try My pick for a single line after the roll at "+clock(song.slug==="click-in"?12.5:song.slug==="click-in-switch"?14.75:21.5,true)+".":title==="Contrast"?"Try a different melody and drum pattern. Tap any phrase below to keep changing it.":title==="Draft"?"Start with one melodic line. Change a phrase or try the same notes on another instrument.":localEdit?"Select a section number to move the edit. The loop stays with your selection.":"Choose a phrase to switch it on. Use the headphones to hear one part alone.";
+ if(all[0].some(c=>c[3]&&c[0]===0)&&song.title==="Click In"){
+    const label=song.sections.findIndex(q=>q[1]==="Return");
+    if(label>=0)$("reason").append(document.createTextNode(" "),makeButton("Hear return",()=>{pickSection(label);if(!playing&&!queued)toggle()},null,"listenHere"))
+ }
+ $("copyTo").textContent=side()?"Copy B to A":"Copy A to B";
+ [$("sideA"),$("sideB")].forEach((b,j)=>{pressed(b,side()===j);b.lastElementChild.textContent=nameMix(room.sides[j].rows,true)});
+ [...$("segments").children].forEach((b,j)=>{
+    pressed(b,j===chosen);
+    b.classList.toggle("changed",all.some(l=>!same(l[0],l[j])))
+ });
+ [...$("lanes").children].forEach((el,i)=>{
+   const [p,t,g,on]=applyLabel(i),changed=all[i].some(z=>!same(z,all[i][0]));
+   el.classList.toggle("muted",!on);
+   pressed(el.querySelector(".power"),on);pressed(el.querySelector(".hear"),solo===i);
+   el.querySelector("small").textContent=!on?"OFF":solo===i?"SOLO":changed?"VARIES":"";
+   const level=el.querySelector("input");
+   if(document.activeElement!==level||level.value!=g)level.value=g;level.oninput()
+   el.querySelectorAll(".switches").forEach((r,j)=>{
+     [...r.querySelectorAll("button")].forEach((b,k)=>pressed(b,(j?t:p)===k))
+   });
+ });
+}
+function initialRoom(s){
+ let bank=historyBySong.get(s.slug);
+ if(!bank){
+  const first=s.title==="Click In"?"base":"pick";
+  bank={side:0,sides:[first,first==="base"?"pick":"alt"].map(k=>({...empty(),rows:preset(s,k)}))};
+  historyBySong.set(s.slug,bank)
+ }
+ return bank
+}
+function chooseSong(s,custom=null,go=false,time=0){
+ if(song)pause();++nextEdit;
+ song=s;room=initialRoom(s);
+ if(custom){
+  const old=slot();
+  if(!same(old.rows,custom)){old.past.push(old.rows);old.future=[];old.rows=clone(custom)}
+ }
+ requesting=false;mix=null;playhead=Math.min(Math.max(0,time),song.seconds-.04);
+ chosen=here(playhead);localEdit=false;loop=false;solo=-1;peakSamples=null;scrub=false;
+ $("name").textContent=s.title;
+ $("tracks").value=s.slug;$("seek").max=s.seconds;
+ $("kind").textContent=(s.fresh?"New study":s.subtitle?"Cut · "+s.subtitle:"Session "+s.version.slice(-2))+"  /  "+s.bpm+" BPM";
+ $("record").href=(db.record||"index.html")+"#"+s.version;
+ $("record").textContent=s.fresh?"Earlier original ↗︎":"Hear recording ↗︎";
+ $("credit").textContent=s.fresh?"A fresh performance for this study. Compare it with the older recording in the library.":"One line, bass, drums and optional detail. Use the title menu to open another track.";
+ document.title=s.title+" · Mix room · Sound Studies";
+ $("presets").firstElementChild.textContent=s.title==="Click In"?"Bare":"Draft";
+ status("");$("local").textContent="";
+ buildDesk();resetVideo();refresh();clockTick();
+ try{history.replaceState(null,"","#"+s.slug)}catch{}
+ if(go)toggle()
+}
+function swapTo(next){
+ const again=playing||queued;
+ if(again)initContext();
+ chooseSong(next,null,again);
+}
+function randomMix(){
+ edit(grid=>{
+    grid.forEach((lane,i)=>{
+      const r=n=>Math.floor(Math.random()*n);
+      const option=[r(song.lanes[i][1].length),r(song.lanes[i][2].length),[0,-3,0,-5][i],i===3?r(2):1];
+      lane.forEach((c,j)=>{if(!localEdit||j===chosen)lane[j]=[...option]})
+    })
+ })
+}
+function connect(){
+ const select=$("tracks");
+ for(const s of music){
+   const opt=node("option",s.title+(s.subtitle?" · "+s.subtitle:"")+(s.fresh?" · New study":""));opt.value=s.slug;select.append(opt)
+ }
+ select.onchange=()=>swapTo(music.find(x=>x.slug===select.value));
+ $("count").textContent=new Set(music.map(s=>s.title)).size+" tracks · "+music.length+" arrangements";
+ $("play").onclick=toggle;
+ $("start").onclick=()=>{loop=false;pickSection(0)};
+ $("repeat").onclick=toggleLoop;
+ $("seek").oninput=()=>{scrub=true;clockTick()};
+ $("seek").onchange=()=>{
+   scrub=false;const t=+$("seek").value;
+   if(here(t)!==chosen){chosen=here(t);refresh()}
+   seekTo(t)
+ };
+ $("whole").onclick=()=>{localEdit=false;refresh()};
+ $("one").onclick=()=>{localEdit=true;refresh()};
+ $("undo").onclick=()=>restore(false);
+ $("redo").onclick=()=>restore(true);
+ document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>loadPreset(b.dataset.preset));
+ $("copyTo").onclick=()=>{
+    const dest=room.sides[1-side()];
+    dest.past.push(dest.rows);dest.future=[];dest.rows=clone(rows());refresh();
+    $("local").textContent="Copied. The other slot is ready to change. Its previous version is in Undo.";
+ };
+ $("sideA").onclick=()=>selectSlot(0);$("sideB").onclick=()=>selectSlot(1);
+ $("roll").onclick=randomMix;
+ $("reset").onclick=()=>{
+  localEdit=false;
+  loadPreset(side()?(song.title==="Click In"?"pick":"alt"):(song.title==="Click In"?"base":"pick"))
+ };
+ window.addEventListener("resize",draw);
+ document.addEventListener("keydown",ev=>{
+  if($("dialog").open||ev.ctrlKey||ev.altKey||ev.metaKey||ev.repeat||ev.target.closest("input,textarea,select")||(ev.target.closest("button")&&ev.key===" "))return;
+  switch(ev.key.toLowerCase()){
+   case " ":toggle();break;
+   case "l":toggleLoop();break;
+   case "x":selectSlot(1-side());break;
+   case "arrowleft":pickSection(chosen-1);break;
+   case "arrowright":pickSection(chosen+1);break;
+   default:return
+  }
+  ev.preventDefault()
+ });
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden){clockTick();syncVideo(true)}});
+ window.addEventListener("pagehide",()=>pause());
+ requestAnimationFrame(tick)
+}
+
+function resetVideo(){} function syncVideo(){}
+const edition="ss1";
+const storageName=s=>edition+"-mixes:"+s.slug;
+function summary(text,bad=false){$("status").textContent=text;$("status").classList.toggle("error",bad)}
+function wrap(){
+ return {format:edition,track:song.slug,mix:clone(rows()),position:Math.round(position()*100)/100}
+}
+function valid(value){
+ if(!value||value.format!==edition||typeof value.track!=="string")throw Error("Unknown mix");
+ const s=music.find(o=>o.slug===value.track);
+ if(!s||!Number.isFinite(value.position)||value.position<0||value.position>s.seconds+.02)throw Error("Invalid track or time");
+ return {song:s,rows:validate(s,value.mix),t:value.position}
+}
+function saveLink(data){
+ // Encode four small integers per cell and repeat equal neighbours.
+ const code=[];
+ for(const a of data.mix){
+  let last="";
+  for(const [p,t,g,on] of a){
+    const c=String.fromCharCode((p*8+t)*2+on+65,g+83);
+    code.push(c===last?".":c);last=c
+  }
+ }
+ return baseURL+"#"+data.track+"~"+Math.round(data.position*100)+"~"+btoa(code.join("")).replaceAll("+","-").replaceAll("/","_").replaceAll("=","")
+}
+function readLink(h){
+ const pieces=h.split("~"),s=music.find(r=>r.slug===pieces[0]);
+ if(!s||pieces.length!==3||!/^\d{1,5}$/.test(pieces[1])||!(/^[\w-]{1,256}$/).test(pieces[2]))throw Error("Invalid link");
+ const a=atob(pieces[2].replaceAll("-","+").replaceAll("_","/"));
+ let index=0;
+ const mix=s.lanes.map(()=>{
+  let prev;
+  return s.sections.map(()=>{
+    if(index>=a.length)throw Error("Truncated mix");
+    if(a[index]==="."){
+      ++index;if(!prev)throw Error("Truncated mix");return [...prev]
+    }
+    const n=a.charCodeAt(index++)-65,g=a.charCodeAt(index++)-83;
+    prev=[Math.floor(n/16),Math.floor((n%16)/2),g,n%2];return [...prev]
+  })
+ });
+ if(index!==a.length)throw Error("Oversized mix");
+ return valid({format:edition,track:s.slug,position:Number(pieces[1])/100,mix})
+}
+function openRoute(){
+ const key=location.hash.slice(1).replace(/!half$/,"");
+ if(!key){chooseSong(music[0]);return}
+ try{
+   if(key.includes("~")){
+     const v=readLink(key);
+     chooseSong(v.song,v.rows,false,v.t);
+     try{history.replaceState(null,"","#"+key)}catch{}
+     $("local").textContent="Shared mix loaded in slot "+(side()?"B":"A")+".";
+     return
+   }
+   const s=music.find(x=>x.slug===key);
+   if(!s)throw Error("Track unavailable");
+   chooseSong(s)
+ }catch{
+   if(!song)chooseSong(music[0]);
+   status("That link is incomplete. Your saved mixes are still here.",true)
+ }
+}
+function fileName(){
+ return ($("label").value.trim().replace(/[^a-zA-Z0-9 _.-]/g,"").replace(/^\.+/,"").slice(0,48).trim()||song.title+" mix")
+}
+function download(file,title){
+ const url=URL.createObjectURL(file),a=node("a");a.href=url;a.download=title;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),40000)
+}
+function waveFile(buffer){
+ const n=buffer.length,arr=new ArrayBuffer(44+n*4),d=new DataView(arr);
+ function txt(a,s){for(let i=0;i<s.length;i++)d.setUint8(a+i,s.charCodeAt(i))}
+ function num(a,k){d.setUint32(a,k,true)}
+ txt(0,"RIFF");num(4,n*4+36);txt(8,"WAVEfmt ");num(16,16);
+ d.setUint16(20,1,true);d.setUint16(22,2,true);
+ num(24,buffer.sampleRate);num(28,buffer.sampleRate*4);
+ d.setUint16(32,4,true);d.setUint16(34,16,true);
+ txt(36,"data");num(40,n*4);
+ for(let c=0;c<2;c++){
+   const x=buffer.getChannelData(c);
+   for(let i=0;i<n;i++)d.setInt16(44+i*4+c*2,Math.round(32767*Math.min(1,Math.max(-1,x[i]))),true)
+ }
+ return new Blob([arr],{type:"audio/wav"})
+}
+function pins(){
+ try{
+  const a=JSON.parse(localStorage.getItem(storageName(song))||"[]");
+  if(!Array.isArray(a))return [];
+  return a.filter(r=>{try{return typeof r.name==="string"&&valid(r.data).song===song}catch{return false}})
+ }catch{return []}
+}
+function storePins(a){
+ try{localStorage.setItem(storageName(song),JSON.stringify(a));listPins();return true}
+ catch{summary("Storage is unavailable here. Download settings to keep your mix.",true);return false}
+}
+function loadData(data){
+ const v=valid(data);
+ const go=playing||queued;
+ chooseSong(v.song,v.rows,go,v.t);
+ $("dialog").close();$("local").textContent="Loaded in slot "+(side()?"B":"A")+". Undo restores your previous mix."
+}
+function listPins(){
+ const list=$("saved");list.replaceChildren();
+ const a=pins();
+ a.forEach((v,i)=>{
+   const item=node("div",null,"savedRow");
+   const load=makeButton(v.name+" · "+clock(v.data.position,true),()=>loadData(v.data),"Load "+v.name,"plain");
+   const clear=makeButton("Remove",()=>{
+     if(clear.textContent==="Remove"){
+       clear.textContent="Confirm";setTimeout(()=>clear.textContent="Remove",2700);return
+     }
+     if(storePins(a.filter((_,k)=>k!==i)))summary("Removed from this browser.")
+   },"Remove "+v.name,"plain");
+   item.append(load,clear);list.append(item)
+ });
+}
+function show(save){
+ $("modalName").textContent=save?"Save mix":"Mix room guide";
+ $("guidePane").hidden=save;$("filePane").hidden=!save;
+ $("link").hidden=$("copyHint").hidden=true;
+ $("fileSource").textContent=song.title+" · "+(side()?"B":"A")+" · "+nameMix(rows());
+ $("label").value=song.title+" "+(side()?"B":"A")+" "+String(pins().length+1).padStart(2,"0");
+ listPins();summary("");$("dialog").showModal();$("close").focus()
+}
+function files(){
+ $("saves").onclick=()=>show(true);$("help").onclick=()=>show(false);
+ $("close").onclick=()=>$("dialog").close();
+ $("pin").onclick=()=>{
+   const a=pins(),name=$("label").value.trim()||fileName();
+   if(a.some(x=>x.name===name)){summary("Use a new name to keep both versions.",true);return}
+   if(storePins([{name,data:wrap()},...a]))summary("Saved here. Tap the name to load it.")
+ };
+ $("share").onclick=async()=>{
+   const data=wrap(),url=saveLink(data);
+   try{
+    await navigator.clipboard.writeText(url);
+    summary("Mix link copied at "+clock(data.position,true)+".")
+   }catch{
+    $("link").hidden=$("copyHint").hidden=false;
+    $("link").value=url;$("link").focus();$("link").select();summary("Copy the selected link to share your mix.")
+   }
+ };
+ $("jsonOut").onclick=()=>download(new Blob([JSON.stringify(wrap())+"\n"],{type:"application/json"}),fileName()+".json");
+ $("jsonIn").onclick=()=>$("loadfile").click();
+ $("loadfile").onchange=async e=>{
+   const f=e.target.files[0];e.target.value="";
+   if(!f)return;
+   try{if(f.size>10000)throw Error();loadData(JSON.parse(await f.text()))}
+   catch{summary("This isn’t a valid Mix room file. Your mix hasn’t changed.",true)}
+ };
+ $("waveOut").onclick=async()=>{
+   const target=$("waveOut");target.disabled=true;
+   const name=fileName(),s=song,take=clone(rows());
+   summary("Preparing the full stereo mix…");
+   try{
+     initContext();const buf=await bounce(s,take);
+     if(!collectWave(buf).some(Boolean)){summary("All parts are muted. Enable a part first.",true);return}
+     download(waveFile(buf),name+".wav");summary("WAV ready · 48 kHz stereo · "+clock(s.seconds,true))
+   }catch{summary("Couldn’t load the full mix. Please try again.",true)}
+   finally{target.disabled=false}
+ };
+ window.addEventListener("hashchange",openRoute)
+}
+connect();files();openRoute()
+</script>
+</body></html>
